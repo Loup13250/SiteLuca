@@ -1,0 +1,245 @@
+.heroSection {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.carouselSlide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  z-index: 1;
+  
+  &.active {
+    opacity: 1;
+    z-index: 2;
+  }
+}
+
+.carouselOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3));
+  z-index: 3;
+}
+
+.carouselContent {
+  position: relative;
+  z-index: 4;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-family: 'Playfair Display', serif;
+  line-height: 1.2;
+  
+  @media (min-width: 768px) {
+    font-size: 4.5rem;
+  }
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+  
+  @media (min-width: 768px) {
+    font-size: 1.5rem;
+  }
+}
+
+.buttonGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+  
+  @media (min-width: 768px) {
+    flex-direction: row;
+  }
+}
+//
+//
+//
+%button-base {
+  padding: 0.85rem 2.2rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border-radius: 50px; // Boutons arrondis
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  font-size: 0.95rem;
+  backdrop-filter: blur(2.5px);
+  // -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.842);
+  color: white;
+  
+  // Effet de brillance au survol
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transition: 0.6s;
+  }
+  
+  &:hover::after {
+    left: 100%;
+  }
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  }
+  
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+// Bouton principal avec effet de verre légèrement teinté
+.primaryButton {
+  @extend %button-base;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(20, 63, 112, 0.2)
+  );
+ border: 1px solid rgba(20, 63, 112, 0.3);
+  
+  &:hover {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.15),
+      rgba(20, 63, 112, 0.25)
+    );
+    border-color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+// Bouton secondaire avec le même effet de verre mais bordure différente
+.secondaryButton {
+  @extend %button-base;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(20, 63, 112, 0.2)
+  );
+  border: 1px solid rgba(20, 63, 112, 0.3);
+  margin-left: 1rem;
+  
+  &:hover {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.15),
+      rgba(20, 63, 112, 0.25)
+    );
+    border-color: rgba(20, 63, 112, 0.5);
+  }
+}
+
+
+
+
+
+
+//
+//
+//
+
+
+.carouselArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: background-color 0.3s ease;
+  left: 20px;
+  
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+  
+  &.next {
+    left: auto;
+    right: 20px;
+  }
+  
+  @media (max-width: 768px) {
+    width: 40px;
+    height: 40px;
+    left: 10px;
+    
+    &.next {
+      right: 10px;
+    }
+  }
+}
+
+.arrowIcon {
+  height: 1.5rem;
+  width: 1.5rem;
+  color: white;
+}
+
+.carouselIndicators {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 5;
+}
+
+.carouselIndicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  
+  &.active {
+    background-color: white;
+  }
+}

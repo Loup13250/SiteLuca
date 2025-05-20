@@ -1,0 +1,190 @@
+.portfolioSection {
+  padding: 5rem 0;
+  background-color: white;
+}
+
+.container {
+  max-width: 1550px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-family: 'Playfair Display', serif;
+  color: #1f2937;
+  
+  @media (min-width: 768px) {
+    font-size: 2.5rem;
+  }
+}
+
+.subtitle {
+  color: #4b5563;
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.galleryItem {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, opacity 0.5s ease;
+  
+  // Effet de chargement
+  opacity: 0;
+  transform: translateY(20px);
+  
+  &.loaded {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  &:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+}
+
+// Wrapper pour maintenir un ratio constant
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 75%; // Ratio 4:3 (peut être ajusté)
+  overflow: hidden;
+}
+
+.galleryImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; // Ceci est la clé pour éviter la déformation
+  object-position: center; // Centre l'image
+  transition: transform 0.8s ease;
+  
+  .galleryItem:hover & {
+    transform: scale(1.05);
+  }
+}
+
+.galleryOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  padding: 2rem 1.5rem;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.4s ease;
+  
+  .galleryItem:hover & {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.galleryTitle {
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.galleryCategory {
+  color: #e5e7eb;
+}
+
+.buttonContainer {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.button {
+
+ padding: 0.85rem 2.2rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border-radius: 50px; // Boutons arrondis
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  font-size: 0.95rem;
+  backdrop-filter: blur(2.5px);
+  // -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 15px rgba(209, 201, 201, 0.568);
+  color: rgb(95, 133, 190);
+  
+  // Effet de brillance au survol
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(53, 51, 201, 0.2),
+      transparent
+    );
+    transition: 0.6s;
+  }
+  
+  &:hover::after {
+    left: 100%;
+  }
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(228, 220, 220, 0.678);
+  }
+  
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+
+//   display: inline-block;
+//   padding: 0.75rem 2rem;
+//   background-color: #1f2937;
+//   color: white;
+//   font-weight: 500;
+//   border-radius: 0.375rem;
+//   transition: background-color 0.3s;
+//   text-decoration: none;
+//   border: none;
+//   cursor: pointer;
+  
+//   &:hover {
+//     background-color: #111827;
+//   }
+// }

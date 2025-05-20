@@ -1,0 +1,89 @@
+.footer {
+  background-color: #1f2937;
+  color: white;
+  padding: 2rem 0 1.5rem; // Réduit le padding vertical
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.footerContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; // Réduit l'espace entre les colonnes
+  margin-bottom: 1.5rem; // Réduit la marge en bas
+  
+  @media (min-width: 768px) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.footerBrand {
+  max-width: 300px;
+}
+
+.footerTitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem; // Taille de police réduite
+  font-weight: 700;
+  margin-bottom: 0.5rem; // Marge réduite
+}
+
+.footerDescription {
+  color: #d1d5db;
+  line-height: 1.4; // Hauteur de ligne réduite
+  font-size: 0.9rem; // Taille de police réduite
+}
+
+.footerHeading {
+  font-weight: 600;
+  margin-bottom: 0.5rem; // Marge réduite
+  font-size: 1rem; // Taille de police réduite
+}
+
+.footerLinks, .footerServices {
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; // Affiche les liens horizontalement sur mobile
+    flex-wrap: wrap; // Permet le retour à la ligne
+    gap: 1rem 1.5rem; // Espace entre les liens
+    
+    @media (min-width: 768px) {
+      display: block; // Revient à l'affichage vertical sur desktop
+    }
+    
+    li {
+      margin-bottom: 0.5rem; // Marge réduite
+      
+      @media (min-width: 768px) {
+        margin-bottom: 0.5rem; // Marge réduite sur desktop
+      }
+      
+      a {
+        color: #d1d5db;
+        text-decoration: none;
+        transition: color 0.2s;
+        cursor: pointer;
+        font-size: 0.9rem; // Taille de police réduite
+        
+        &:hover {
+          color: white;
+        }
+      }
+    }
+  }
+}
+
+.footerBottom {
+  padding-top: 1rem; // Padding réduit
+  border-top: 1px solid #374151;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.85rem; // Taille de police réduite
+}
