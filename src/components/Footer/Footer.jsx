@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-scroll';
 import styles from './Footer.module.scss';
 
 const Footer = () => {
@@ -23,23 +22,23 @@ const Footer = () => {
           <div className={styles.linksCol}>
             <h4 className={styles.colHeading}>Navigation</h4>
             <ul className={styles.linkList}>
-              <li><Link to="hero" smooth={true} duration={600} offset={-80}>Accueil</Link></li>
-              <li><Link to="services" smooth={true} duration={600} offset={-80}>Prestations</Link></li>
-              <li><Link to="portfolio" smooth={true} duration={600} offset={-80}>Portfolio</Link></li>
-              <li><Link to="about" smooth={true} duration={600} offset={-80}>L'Artiste</Link></li>
-              <li><Link to="testimonials" smooth={true} duration={600} offset={-80}>Témoignages</Link></li>
-              <li><Link to="faq" smooth={true} duration={600} offset={-80}>FAQ</Link></li>
-              <li><Link to="contact" smooth={true} duration={600} offset={-80}>Contact & Devis</Link></li>
+              <li><a href="#hero">Accueil</a></li>
+              <li><a href="#services">Prestations</a></li>
+              <li><a href="#portfolio">Portfolio</a></li>
+              <li><a href="#about">L’Artiste</a></li>
+              <li><a href="#testimonials">Témoignages</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#contact">Contact &amp; Devis</a></li>
             </ul>
           </div>
 
           <div className={styles.servicesCol}>
             <h4 className={styles.colHeading}>Spécialités</h4>
             <ul className={styles.linkList}>
-              <li><Link to="services" smooth={true} duration={600} offset={-80}>Mariages en Provence</Link></li>
-              <li><Link to="services" smooth={true} duration={600} offset={-80}>Séances Famille & Maternité</Link></li>
-              <li><Link to="services" smooth={true} duration={600} offset={-80}>Reportages Événementiels</Link></li>
-              <li><Link to="services" smooth={true} duration={600} offset={-80}>Immobilier & Architecture</Link></li>
+              <li><a href="#services">Mariages en Provence</a></li>
+              <li><a href="#services">Séances Famille &amp; Maternité</a></li>
+              <li><a href="#services">Reportages Événementiels</a></li>
+              <li><a href="#services">Immobilier &amp; Architecture</a></li>
             </ul>
           </div>
 
@@ -56,7 +55,7 @@ const Footer = () => {
               aria-label="Retourner en haut de page"
             >
               <span>Haut de page</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
                 <path d="M12 19V5M5 12l7-7 7 7" />
               </svg>
             </button>

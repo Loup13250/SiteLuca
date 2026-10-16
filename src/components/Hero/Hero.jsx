@@ -1,172 +1,230 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Link } from 'react-scroll';
+import React, { useState, useEffect, useCallback } from 'react';
 import styles from './Hero.module.scss';
-import image1 from '../../assets/images/carousel/1.webp';
-import image2 from '../../assets/images/carousel/2.webp';
-import image3 from '../../assets/images/carousel/3.webp';
-import image4 from '../../assets/images/carousel/4.webp';
-import image5 from '../../assets/images/carousel/5.webp';
-import image6 from '../../assets/images/carousel/6.webp';
-import image7 from '../../assets/images/carousel/7.webp';
-import image8 from '../../assets/images/carousel/8.webp';
+import useSwipe from '../../hooks/useSwipe';
+
+import s1 from '../../assets/images/carousel/1.webp';
+import s2 from '../../assets/images/carousel/2.webp';
+import s3 from '../../assets/images/carousel/3.webp';
+import s4 from '../../assets/images/carousel/4.webp';
+import s5 from '../../assets/images/carousel/5.webp';
+import s6 from '../../assets/images/carousel/6.webp';
+import s7 from '../../assets/images/carousel/7.webp';
+import s8 from '../../assets/images/carousel/8.webp';
+import m1 from '../../assets/images/carousel/1-sm.webp';
+import m2 from '../../assets/images/carousel/2-sm.webp';
+import m3 from '../../assets/images/carousel/3-sm.webp';
+import m4 from '../../assets/images/carousel/4-sm.webp';
+import m5 from '../../assets/images/carousel/5-sm.webp';
+import m6 from '../../assets/images/carousel/6-sm.webp';
+import m7 from '../../assets/images/carousel/7-sm.webp';
+import m8 from '../../assets/images/carousel/8-sm.webp';
+
+// Textes alternatifs décrivant réellement chaque photo (accessibilité + SEO image).
+const slides = [
+  {
+    full: s1,
+    small: m1,
+    alt: "Photographie en noir et blanc d'un escalier de pierre menant à un viaduc et à une tour d'horloge dans un village",
+  },
+  {
+    full: s2,
+    small: m2,
+    alt: "Concert en plein air : un violoniste et une accordéoniste sous une ombrelle rouge, entourés de fleurs lumineuses rouges, devant deux spectateurs assis dans l'herbe",
+  },
+  {
+    full: s3,
+    small: m3,
+    alt: "Match de rugby en plein soleil : des joueurs en maillot vert s'élancent sur la pelouse d'un stade",
+  },
+  {
+    full: s4,
+    small: m4,
+    alt: "Villa contemporaine avec piscine et jardin planté d'oliviers sous un ciel bleu",
+  },
+  {
+    full: s5,
+    small: m5,
+    alt: "Gros plan sur des mains ornées de henné, une bague sertie de diamants et un ruban de satin blanc",
+  },
+  {
+    full: s6,
+    small: m6,
+    alt: "Groupe de jeunes riant, bras levés, dans des nuages de poudre colorée lors d'une fête des couleurs",
+  },
+  {
+    full: s7,
+    small: m7,
+    alt: "Passage de la flamme olympique Paris 2024 à Miramas : une grande banderole est déployée devant un public enthousiaste",
+  },
+  {
+    full: s8,
+    small: m8,
+    alt: 'Ciel nocturne étoilé traversé par la Voie lactée',
+  },
+];
+
+const AUTOPLAY_MS = 6000;
 
 const Hero = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const intervalRef = useRef(null);
-  
-  const slides = [
-    { src: image1, caption: "Mariages & Émotions" },
-    { src: image2, caption: "Lumières de Provence" },
-    { src: image3, caption: "Instants en Plein Air" },
-    { src: image4, caption: "Voyages & Aventures" },
-    { src: image5, caption: "Mouvement & Passion" },
-    { src: image6, caption: "Événements Nocturnes" },
-    { src: image7, caption: "Scènes & Vibrations" },
-    { src: image8, caption: "Convivialité & Partage" }
-  ];
+  const total = slides.length;
+  const [current, setCurrent] = useState(0);
+  const [playing, setPlaying] = useState(true); // l'utilisateur peut mettre en pause
+  const [hovered, setHovered] = useState(false); // pause temporaire (survol / focus)
 
-  const startTimer = useCallback(() => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
+  // Respect de « réduire les animations » : pas de défilement automatique.
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPlaying(false);
     }
-    intervalRef.current = setInterval(() => {
-      setCurrentSlide(prev => (prev + 1) % slides.length);
-    }, 6000);
-  }, [slides.length]);
-
-  const nextSlide = useCallback(() => {
-    setCurrentSlide(prev => (prev + 1) % slides.length);
-    startTimer();
-  }, [slides.length, startTimer]);
-
-  const prevSlide = useCallback(() => {
-    setCurrentSlide(prev => (prev - 1 + slides.length) % slides.length);
-    startTimer();
-  }, [slides.length, startTimer]);
-
-  const goToSlide = useCallback((index) => {
-    setCurrentSlide(index);
-    startTimer();
-  }, [startTimer]);
+  }, []);
 
   useEffect(() => {
-    startTimer();
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
-    };
-  }, [startTimer]);
+    if (!playing || hovered) return undefined;
+    const id = setTimeout(() => setCurrent((c) => (c + 1) % total), AUTOPLAY_MS);
+    return () => clearTimeout(id);
+  }, [current, playing, hovered, total]);
+
+  const next = useCallback(() => setCurrent((c) => (c + 1) % total), [total]);
+  const prev = useCallback(() => setCurrent((c) => (c - 1 + total) % total), [total]);
+
+  const swipe = useSwipe({ onSwipeLeft: next, onSwipeRight: prev });
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'ArrowLeft') prev();
+  };
+
+  // On ne charge que la diapositive affichée et ses voisines (économie de données sur mobile).
+  const shouldLoad = (i) => i === current || i === (current + 1) % total || i === (current - 1 + total) % total;
 
   return (
-    <section id="hero" className={styles.heroSection} aria-label="Accueil et Galerie vedette">
-      {slides.map((slide, index) => (
-        <div 
-          key={index}
-          className={`${styles.carouselSlide} ${index === currentSlide ? styles.active : ''}`}
-          style={{ backgroundImage: `url(${slide.src})` }}
-          role="img"
-          aria-label={slide.caption}
-        />
-      ))}
-      
-      <div className={styles.carouselOverlay}></div>
-      
+    <section
+      id="hero"
+      className={styles.heroSection}
+      aria-roledescription="carrousel"
+      aria-label="Photographies de Luca Ferrigno"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
+      onKeyDown={handleKeyDown}
+      {...swipe}
+    >
+      <div className={styles.slides} aria-live={playing && !hovered ? 'off' : 'polite'}>
+        {slides.map((slide, index) => {
+          const active = index === current;
+          return (
+            <div
+              key={index}
+              className={`${styles.carouselSlide} ${active ? styles.active : ''}`}
+              role="group"
+              aria-roledescription="diapositive"
+              aria-label={`${index + 1} sur ${total}`}
+              aria-hidden={!active}
+            >
+              {shouldLoad(index) && (
+                <img
+                  src={slide.full}
+                  srcSet={`${slide.small} 900w, ${slide.full} 1920w`}
+                  sizes="100vw"
+                  alt={slide.alt}
+                  className={styles.slideImage}
+                  decoding="async"
+                  fetchPriority={index === 0 ? 'high' : 'auto'}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  draggable="false"
+                />
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <div className={styles.carouselOverlay} aria-hidden="true"></div>
+
       <div className={styles.heroContent}>
-        <div className={styles.editorialBadge}>
-          <span className={styles.badgePulse}></span>
-          <span>Saison 2026/2027 · Réservations Ouvertes · Provence & PACA</span>
-        </div>
+        <p className={styles.editorialBadge}>
+          <span className={styles.badgeDot} aria-hidden="true"></span>
+          <span>Photographe · Saint-Chamas, Miramas, Istres · PACA</span>
+        </p>
 
         <h1 className={styles.heroTitle}>
-          L'art de figer l'éphémère <br />
-          <span className={styles.heroTitleAccent}>et la lumière naturelle.</span>
+          Luca Ferrigno, photographe
+          <span className={styles.heroTitleAccent}> en Provence</span>
         </h1>
 
         <p className={styles.heroSubtitle}>
-          Luca Ferrigno — Photographe d'auteur à Miramas, Istres et Saint-Chamas. 
-          Des clichés authentiques, vivants et poétiques pour immortaliser vos plus précieux souvenirs.
+          Mariages, séances famille, événements et photographie immobilière. Des images authentiques et
+          vivantes pour garder le souvenir de vos plus beaux moments.
         </p>
 
         <div className={styles.buttonGroup}>
-          <Link to="portfolio" smooth={true} duration={600} offset={-80} className={styles.primaryButton}>
-            <span>Découvrir le Portfolio</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <a href="#portfolio" className={styles.primaryButton}>
+            <span>Découvrir le portfolio</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
-          </Link>
-          <Link to="contact" smooth={true} duration={600} offset={-80} className={styles.secondaryButton}>
-            <span>Réserver une Séance</span>
-          </Link>
+          </a>
+          <a href="#contact" className={styles.secondaryButton}>
+            <span>Demander un devis</span>
+          </a>
         </div>
       </div>
 
-      {/* Slide Navigation Controls */}
       <div className={styles.carouselControls}>
-        <button 
-          type="button" 
-          className={styles.controlArrow} 
-          onClick={prevSlide}
-          aria-label="Image précédente"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <button type="button" className={`${styles.controlBtn} ${styles.arrowBtn}`} onClick={prev} aria-label="Photo précédente">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
             <path d="M15 19l-7-7 7-7" />
           </svg>
         </button>
 
-        <div className={styles.slideCounter}>
-          <span className={styles.currentNum}>{String(currentSlide + 1).padStart(2, '0')}</span>
-          <span className={styles.counterDivider}>/</span>
-          <span className={styles.totalNum}>{String(slides.length).padStart(2, '0')}</span>
-        </div>
-
-        <button 
-          type="button" 
-          className={styles.controlArrow} 
-          onClick={nextSlide}
-          aria-label="Image suivante"
+        <button
+          type="button"
+          className={styles.controlBtn}
+          onClick={() => setPlaying((p) => !p)}
+          aria-label={playing ? 'Mettre le défilement en pause' : 'Relancer le défilement'}
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          {playing ? (
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <rect x="6" y="5" width="4" height="14" rx="1" />
+              <rect x="14" y="5" width="4" height="14" rx="1" />
+            </svg>
+          ) : (
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
+            </svg>
+          )}
+        </button>
+
+        <p className={styles.slideCounter} aria-hidden="true">
+          <span className={styles.currentNum}>{String(current + 1).padStart(2, '0')}</span>
+          <span className={styles.counterDivider}>/</span>
+          <span className={styles.totalNum}>{String(total).padStart(2, '0')}</span>
+        </p>
+
+        <button type="button" className={`${styles.controlBtn} ${styles.arrowBtn}`} onClick={next} aria-label="Photo suivante">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
             <path d="M9 5l7 7-7 7" />
           </svg>
         </button>
       </div>
 
-      {/* Indicators Progress Bar */}
       <div className={styles.indicatorsWrap}>
         {slides.map((_, index) => (
           <button
             key={index}
             type="button"
-            className={`${styles.indicatorBar} ${index === currentSlide ? styles.active : ''}`}
-            onClick={() => goToSlide(index)}
-            aria-label={`Aller à la diapositive ${index + 1}`}
+            className={`${styles.indicatorBar} ${index === current ? styles.active : ''}`}
+            onClick={() => setCurrent(index)}
+            aria-label={`Afficher la photo ${index + 1} sur ${total}`}
+            aria-current={index === current ? 'true' : undefined}
           />
         ))}
       </div>
 
-      {/* Highlights Bar */}
-      <div className={styles.highlightsBar}>
-        <div className={styles.highlightItem}>
-          <span className={styles.highlightLabel}>Mariages</span>
-          <span className={styles.highlightDesc}>Reportages d'exception</span>
-        </div>
-        <div className={styles.highlightDivider}></div>
-        <div className={styles.highlightItem}>
-          <span className={styles.highlightLabel}>Portraits</span>
-          <span className={styles.highlightDesc}>Famille & Grossesse</span>
-        </div>
-        <div className={styles.highlightDivider}></div>
-        <div className={styles.highlightItem}>
-          <span className={styles.highlightLabel}>Événements</span>
-          <span className={styles.highlightDesc}>Festivals & Soirées</span>
-        </div>
-        <div className={styles.highlightDivider}></div>
-        <div className={styles.highlightItem}>
-          <span className={styles.highlightLabel}>Immobilier</span>
-          <span className={styles.highlightDesc}>Mise en valeur haut de gamme</span>
-        </div>
-      </div>
+      <p className={styles.swipeHint} aria-hidden="true">
+        Glissez pour faire défiler
+      </p>
     </section>
   );
 };

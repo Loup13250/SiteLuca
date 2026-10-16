@@ -24,10 +24,10 @@
       property="og:description"
       content="Photographe professionnel en Provence (Miramas, Istres, Salon-de-Provence). Mariages, famille, portraits & événements avec style et émotion."
     />
-    <meta property="og:image" content="https://www.lfphotographe.com/logo512.png" />
-    <meta property="og:image:width" content="512" />
-    <meta property="og:image:height" content="512" />
-    <meta property="og:image:alt" content="Luca Ferrigno Photographe" />
+    <meta property="og:image" content="https://www.lfphotographe.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Luca Ferrigno Photographe professionnel en Provence" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -36,7 +36,7 @@
       name="twitter:description"
       content="Photographe professionnel en Provence : mariages, séances famille, événements et immobilier."
     />
-    <meta name="twitter:image" content="https://www.lfphotographe.com/logo512.png" />
+    <meta name="twitter:image" content="https://www.lfphotographe.com/og-image.jpg" />
 
     <!-- Fonts: Cormorant Garamond & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,51 +49,147 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#fafaf8" />
 
-    <!-- Schema.org JSON-LD LocalBusiness / Photographer -->
+    <!-- Schema.org JSON-LD (@graph: Photographer + WebSite + FAQPage) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Photographer",
-        "@id": "https://www.lfphotographe.com/#photographer",
-        "name": "Luca Ferrigno Photographe",
-        "url": "https://www.lfphotographe.com/",
-        "logo": "https://www.lfphotographe.com/logo512.png",
-        "image": "https://www.lfphotographe.com/logo512.png",
-        "description": "Photographe professionnel spécialisé dans les mariages, séances famille, portraits, événements et immobilier à Saint-Chamas, Miramas, Istres, Salon-de-Provence et toute la région PACA.",
-        "telephone": "+33612345678",
-        "email": "luca.ferrigno@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "142 Chem. de Canteperdrix",
-          "addressLocality": "Saint-Chamas",
-          "postalCode": "13250",
-          "addressRegion": "Bouches-du-Rhône",
-          "addressCountry": "FR"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 43.5503,
-          "longitude": 5.0347
-        },
-        "areaServed": [
-          "Saint-Chamas",
-          "Miramas",
-          "Istres",
-          "Salon-de-Provence",
-          "Aix-en-Provence",
-          "Marseille",
-          "Bouches-du-Rhône",
-          "Provence-Alpes-Côte d'Azur"
-        ],
-        "priceRange": "$$",
-        "sameAs": [
-          "https://www.instagram.com/lf.photographe/",
-          "https://www.facebook.com/profile.php?id=100089865474880",
-          "https://www.linkedin.com/in/luca-ferrigno-a57295239/"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://www.lfphotographe.com/#website",
+            "url": "https://www.lfphotographe.com/",
+            "name": "Luca Ferrigno Photographe",
+            "description": "Site officiel de Luca Ferrigno, photographe professionnel en Provence.",
+            "inLanguage": "fr-FR"
+          },
+          {
+            "@type": ["Photographer", "LocalBusiness"],
+            "@id": "https://www.lfphotographe.com/#photographer",
+            "name": "Luca Ferrigno Photographe",
+            "url": "https://www.lfphotographe.com/",
+            "logo": "https://www.lfphotographe.com/logo512.png",
+            "image": "https://www.lfphotographe.com/og-image.jpg",
+            "description": "Photographe professionnel spécialisé dans les mariages, séances famille, portraits, événements et immobilier à Saint-Chamas, Miramas, Istres, Salon-de-Provence et toute la région PACA.",
+            "telephone": "+33612345678",
+            "email": "luca.ferrigno@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "142 Chem. de Canteperdrix",
+              "addressLocality": "Saint-Chamas",
+              "postalCode": "13250",
+              "addressRegion": "Bouches-du-Rhône",
+              "addressCountry": "FR"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 43.5503,
+              "longitude": 5.0347
+            },
+            "areaServed": [
+              { "@type": "City", "name": "Saint-Chamas" },
+              { "@type": "City", "name": "Miramas" },
+              { "@type": "City", "name": "Istres" },
+              { "@type": "City", "name": "Salon-de-Provence" },
+              { "@type": "City", "name": "Aix-en-Provence" },
+              { "@type": "City", "name": "Marseille" },
+              { "@type": "AdministrativeArea", "name": "Bouches-du-Rhône" },
+              { "@type": "AdministrativeArea", "name": "Provence-Alpes-Côte d'Azur" }
+            ],
+            "priceRange": "$$",
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Prestations Photographiques",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Photographe de Mariage",
+                    "description": "Reportage photo complet de votre mariage en Provence : préparatifs, cérémonies, vin d'honneur et soirée."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Séance Famille & Portraits",
+                    "description": "Séances photos naturelles en lumière naturelle, en extérieur ou à domicile, en famille ou en couple."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Photographie d'Événements",
+                    "description": "Couverture photographique d'événements privés, concerts, festivals, baptêmes et anniversaires."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Photographie Immobilière & Entreprises",
+                    "description": "Mise en valeur d'espaces, villas, biens d'exception, commerces et reportages d'entreprise."
+                  }
+                }
+              ]
+            },
+            "sameAs": [
+              "https://www.instagram.com/lf.photographe/",
+              "https://www.facebook.com/profile.php?id=100089865474880",
+              "https://www.linkedin.com/in/luca-ferrigno-a57295239/"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://www.lfphotographe.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Combien de temps à l'avance faut-il me contacter pour un mariage ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Dès que votre date est fixée : les week-ends de la belle saison se réservent vite. Pour une séance famille, un portrait ou un reportage immobilier, il suffit généralement de me contacter quelques semaines avant."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Quel est le délai de livraison des photographies ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Il dépend du type de prestation (un mariage demande plus de temps de sélection et de retouche qu'une séance portrait). Le délai prévu est précisé dans le devis avant toute réservation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Sous quelle forme recevons-nous nos photos ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Les photos sélectionnées et retouchées vous sont transmises en haute définition, prêtes à être partagées ou imprimées. Les modalités exactes sont détaillées dans le devis."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Vous déplacez-vous en dehors des Bouches-du-Rhône ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Je suis basé à Saint-Chamas, près de Miramas et d'Istres, et j'interviens régulièrement à Salon-de-Provence, Aix-en-Provence, Marseille et dans toute la région PACA. Pour un autre lieu, contactez-moi : nous étudierons ensemble les modalités de déplacement."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Comment réserver une prestation ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Envoyez-moi votre demande avec le formulaire de contact en précisant le type de prestation, la date ou la période envisagée et quelques mots sur votre projet. Je vous réponds personnellement pour en discuter et vous proposer un devis."
+                }
+              }
+            ]
+          }
         ]
       }
     </script>

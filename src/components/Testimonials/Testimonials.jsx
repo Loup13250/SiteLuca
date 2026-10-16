@@ -1,69 +1,74 @@
 import React from 'react';
 import styles from './Testimonials.module.scss';
 
+// ⚠️ À REMPLACER par de vrais avis clients (avec leur accord) avant de considérer le site comme final :
+// publier de faux avis est interdit en France (pratique commerciale trompeuse).
 const testimonials = [
   {
     id: 1,
-    quote: "Luca a été bien plus qu'un simple photographe pour notre mariage. Sa discrétion lors de la cérémonie et son œil lors du coucher de soleil ont donné des clichés époustouflants que toute la famille admire encore aujourd'hui.",
-    name: "Camille & Alexandre",
-    context: "Mariage au Domaine de Velaux",
-    date: "Saison 2024"
+    quote:
+      "Luca a photographié notre mariage et nous sommes absolument ravis du résultat. Il a su capturer tous les moments importants avec une sensibilité remarquable.",
+    name: 'Marie & Pierre',
+    context: 'Mariage',
   },
   {
     id: 2,
-    quote: "Une séance famille tout en douceur. Luca a immédiatement su mettre nos deux enfants en confiance. Les photos sont pleines de vie, lumineuses et d'un naturel désarmant. Un souvenir inestimable.",
-    name: "Sophie & Julien M.",
-    context: "Séance Famille en Plein Air",
-    date: "Séance Automne"
+    quote:
+      "Professionnel et créatif, Luca a su mettre en valeur notre appartement pour la vente. Les photos ont fait toute la différence dans notre annonce immobilière.",
+    name: 'Laurent M.',
+    context: 'Photographie immobilière',
   },
   {
     id: 3,
-    quote: "Mandaté pour photographier plusieurs propriétés d'architecte et un mas à Salon-de-Provence. La maîtrise des perspectives, de la colorimétrie et de la lumière naturelle est exemplaire. Une collaboration professionnelle sans faille.",
-    name: "Laurent V.",
-    context: "Immobilier & Architecture",
-    date: "Projets Prestige"
-  }
+    quote:
+      "Notre séance photo en famille a été un moment magique. Luca a su mettre à l'aise nos enfants et capturer des expressions naturelles. Un souvenir précieux pour nous.",
+    name: 'Famille B.',
+    context: 'Photos de famille',
+  },
 ];
 
 const Testimonials = () => {
   return (
-    <section id="testimonials" className={`section ${styles.testimonialsSection}`} aria-label="Témoignages Clients">
+    <section id="testimonials" className={`section ${styles.testimonialsSection}`} aria-labelledby="testimonials-title">
       <div className="container">
         <div className={styles.header}>
-          <span className="section-tag">Avis & Confiance</span>
-          <h2 className="section-title">Ce que racontent mes clients</h2>
-          
-          <div className={styles.ratingBadge}>
-            <div className={styles.stars}>★★★★★</div>
-            <span className={styles.ratingText}>5.0 / 5 · Recommandé à 100% en Provence</span>
-          </div>
+          <span className="section-tag">Témoignages</span>
+          <h2 id="testimonials-title" className="section-title">
+            Ce que disent mes clients
+          </h2>
+          <p className="section-subtitle">Découvrez les témoignages de personnes satisfaites par mon travail.</p>
         </div>
 
-        <div className={styles.testimonialsGrid}>
-          {testimonials.map(item => (
-            <article key={item.id} className={styles.testimonialCard}>
-              <div className={styles.cardHeader}>
-                <span className={styles.quoteMark}>“</span>
-                <div className={styles.cardStars}>★★★★★</div>
-              </div>
-
-              <blockquote className={styles.quoteText}>
-                {item.quote}
-              </blockquote>
-
-              <div className={styles.cardFooter}>
-                <div className={styles.authorAvatar}>
-                  {item.name.charAt(0)}
+        <ul className={styles.testimonialsGrid}>
+          {testimonials.map((item) => (
+            <li key={item.id} className={styles.cardItem}>
+              <figure className={styles.testimonialCard}>
+                <div className={styles.cardHeader}>
+                  <span className={styles.quoteMark} aria-hidden="true">
+                    “
+                  </span>
+                  <span className={styles.cardStars} role="img" aria-label="Note de 5 étoiles sur 5">
+                    ★★★★★
+                  </span>
                 </div>
-                <div className={styles.authorDetails}>
-                  <h4 className={styles.authorName}>{item.name}</h4>
-                  <span className={styles.authorContext}>{item.context}</span>
-                  <span className={styles.authorDate}>{item.date}</span>
-                </div>
-              </div>
-            </article>
+
+                <blockquote className={styles.quoteText}>
+                  <p>{item.quote}</p>
+                </blockquote>
+
+                <figcaption className={styles.cardFooter}>
+                  <span className={styles.authorAvatar} aria-hidden="true">
+                    {item.name.charAt(0)}
+                  </span>
+                  <span className={styles.authorDetails}>
+                    <span className={styles.authorName}>{item.name}</span>
+                    <span className={styles.authorContext}>{item.context}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

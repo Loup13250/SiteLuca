@@ -1,38 +1,45 @@
 /* ==========================================================================
    Design System - Luca Ferrigno Photographe
-   Direction : Minimaliste & Lumineux / Éditorial Magazine d'Art
+   Direction : minimaliste & lumineux, façon magazine d'art
+   Les polices sont auto-hébergées (importées dans src/index.jsx) : aucune requête
+   vers Google Fonts (plus rapide, et conforme RGPD).
    ========================================================================== */
 
 :root {
+  color-scheme: light;
+
   --bg-primary: #ffffff;
   --bg-secondary: #fafaf8;
   --bg-subtle: #f5f4f0;
   --bg-card: #ffffff;
-  
+
+  // Contrastes vérifiés WCAG AA (>= 4.5:1 pour le texte courant) sur fond clair
   --text-main: #151618;
-  --text-secondary: #52565e;
-  --text-muted: #878b94;
+  --text-secondary: #4a4e56;
+  --text-muted: #626771;
   --text-inverse: #ffffff;
-  
-  --accent-gold: #a67c52;
-  --accent-gold-dark: #8c653f;
+
+  --accent-gold: #85603a; // texte & éléments interactifs sur fond clair (5.6:1 sur blanc)
+  --accent-gold-dark: #6f4e2c;
+  --accent-gold-light: #dcb88f; // texte sur fond sombre (footer, visionneuse)
   --accent-gold-soft: #f5ede4;
-  
-  --border-light: #ece9e2;
+  --accent-gold-line: #b58b5c; // filets décoratifs uniquement
+
+  --border-light: #e6e2d9;
   --border-subtle: #f0eee8;
-  
-  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  
+
+  --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
   --shadow-subtle: 0 4px 20px -2px rgba(21, 22, 24, 0.04);
   --shadow-card: 0 10px 30px -4px rgba(21, 22, 24, 0.06);
   --shadow-hover: 0 20px 40px -6px rgba(21, 22, 24, 0.1);
-  
+
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
   --radius-full: 9999px;
-  
+
   --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -44,9 +51,11 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem; // décalage sous l'en-tête fixe pour les liens d'ancre
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -63,7 +72,12 @@ body {
   color: var(--text-main);
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-serif);
   font-weight: 500;
   color: var(--text-main);
@@ -88,10 +102,64 @@ button {
   border: none;
   background: none;
   cursor: pointer;
-  outline: none;
+  color: inherit;
 }
 
-/* Layout Utilities */
+/* --- Accessibilité --------------------------------------------------------- */
+
+// Anneau de focus à double contraste : visible sur fond clair comme sur fond sombre
+:focus-visible {
+  outline: 2px solid #151618;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #ffffff;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.85rem 1.35rem;
+  background-color: var(--text-main);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  transition: top 0.2s ease;
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- Layout ---------------------------------------------------------------- */
 .container {
   max-width: 1320px;
   margin: 0 auto;
@@ -114,7 +182,7 @@ button {
   display: inline-block;
   font-family: var(--font-sans);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   color: var(--accent-gold);
@@ -144,17 +212,18 @@ button {
   }
 }
 
-/* Base Buttons */
+/* --- Boutons --------------------------------------------------------------- */
 .btn-magazine-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
+  min-height: 48px;
   padding: 0.95rem 2.2rem;
   background-color: var(--text-main);
   color: var(--text-inverse);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   border-radius: var(--radius-full);
@@ -167,7 +236,7 @@ button {
     border-color: var(--accent-gold);
     color: var(--text-inverse);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(166, 124, 82, 0.25);
+    box-shadow: 0 8px 24px rgba(133, 96, 58, 0.28);
   }
 }
 
@@ -176,15 +245,16 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
+  min-height: 48px;
   padding: 0.95rem 2.2rem;
   background-color: transparent;
   color: var(--text-main);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   border-radius: var(--radius-full);
-  border: 1px solid var(--border-light);
+  border: 1px solid var(--text-muted);
   transition: var(--transition);
 
   &:hover {

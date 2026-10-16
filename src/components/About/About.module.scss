@@ -11,82 +11,84 @@
   align-items: center;
 
   @media (min-width: 992px) {
-    grid-template-columns: 1.05fr 1.2fr;
+    grid-template-columns: 1fr 1.2fr;
     gap: 5.5rem;
   }
 }
 
-/* Portrait Column with Offset Frame */
+/* Portrait : Cadre d'art élégant, parfaitement centré et symétrique (style passe-partout de galerie) */
 .imageCol {
-  position: relative;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
 .imageFrame {
   position: relative;
   width: 100%;
-  max-width: 480px;
-}
+  max-width: 440px;
+  padding: 14px;
+  background-color: #ffffff;
+  border: 1px solid var(--accent-gold-line);
+  border-radius: calc(var(--radius-md) + 6px);
+  box-shadow: 0 20px 45px -15px rgba(21, 22, 24, 0.12), 0 4px 12px rgba(21, 22, 24, 0.04);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
 
-.frameBorder {
-  position: absolute;
-  top: -16px;
-  left: -16px;
-  right: 16px;
-  bottom: 16px;
-  border: 1px solid var(--accent-gold);
-  border-radius: var(--radius-md);
-  opacity: 0.45;
-  pointer-events: none;
-  z-index: 1;
-
-  @media (max-width: 768px) {
-    display: none;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 25px 50px -15px rgba(21, 22, 24, 0.16), 0 6px 16px rgba(21, 22, 24, 0.06);
   }
 }
 
-.portraitImage {
+.photo {
   position: relative;
   width: 100%;
-  height: auto;
-  max-height: 620px;
-  object-fit: cover;
-  object-position: top center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  z-index: 2;
+  background: linear-gradient(160deg, #f8f3ec 0%, #ede1d1 100%);
+  border: 1px solid rgba(197, 160, 89, 0.2);
+}
+
+.portraitImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  mix-blend-mode: multiply;
   display: block;
 }
 
 .imageTag {
   position: absolute;
-  bottom: 1.5rem;
-  left: 1.5rem;
-  z-index: 3;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.5rem 1.15rem;
-  background-color: rgba(21, 22, 24, 0.85);
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.45rem 1.1rem;
+  background-color: rgba(21, 22, 24, 0.88);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  -webkit-backdrop-filter: blur(10px);
   border-radius: var(--radius-full);
   color: #ffffff;
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 .tagDot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--accent-gold);
+  background-color: var(--accent-gold-light);
 }
 
-/* Text Column */
+/* Texte */
 .textCol {
   display: flex;
   flex-direction: column;
@@ -116,17 +118,16 @@
   color: var(--text-main);
   line-height: 1.7;
   margin-bottom: 1.25rem;
-  font-weight: 400;
 }
 
 .bodyText {
-  font-size: 0.975rem;
+  font-size: 1rem;
   color: var(--text-secondary);
   line-height: 1.75;
   margin-bottom: 1.15rem;
 }
 
-/* Stats */
+/* Chiffres clés (liste de définitions : terme + valeur) */
 .statsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -143,7 +144,8 @@
 
 .statCard {
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse; // la valeur s'affiche au-dessus du libellé
+  justify-content: flex-end;
 }
 
 .statNumber {
@@ -152,13 +154,13 @@
   font-weight: 600;
   color: var(--text-main);
   line-height: 1;
-  margin-bottom: 0.35rem;
+  margin: 0 0 0.35rem;
 }
 
 .statLabel {
   font-family: var(--font-sans);
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;

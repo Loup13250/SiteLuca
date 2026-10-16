@@ -171,6 +171,7 @@ const Contact = () => {
                   aria-label="Profil Instagram de Luca Ferrigno"
                 >
                   Instagram
+                  <span className="visually-hidden"> (s’ouvre dans un nouvel onglet)</span>
                 </a>
                 <a 
                   href="https://www.facebook.com/profile.php?id=100089865474880" 
@@ -180,6 +181,7 @@ const Contact = () => {
                   aria-label="Page Facebook de Luca Ferrigno"
                 >
                   Facebook
+                  <span className="visually-hidden"> (s’ouvre dans un nouvel onglet)</span>
                 </a>
                 <a 
                   href="https://www.linkedin.com/in/luca-ferrigno-a57295239/" 
@@ -189,6 +191,7 @@ const Contact = () => {
                   aria-label="Profil LinkedIn de Luca Ferrigno"
                 >
                   LinkedIn
+                  <span className="visually-hidden"> (s’ouvre dans un nouvel onglet)</span>
                 </a>
               </div>
             </div>
@@ -225,15 +228,16 @@ const Contact = () => {
 
               <div className={styles.formRow}>
                 <div className={styles.formGroup}>
-                  <label htmlFor="name" className={styles.label}>Votre Nom & Prénom *</label>
+                  <label htmlFor="name" className={styles.label}>Votre Nom &amp; Prénom *</label>
                   <input
                     type="text"
                     id="name"
                     name="name"
-                    placeholder="ex. Julie & Thomas"
+                    placeholder="ex. Julie &amp; Thomas"
                     value={formData.name}
                     onChange={handleChange}
                     required
+                    aria-required="true"
                     className={styles.input}
                   />
                 </div>
@@ -248,6 +252,7 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
+                    aria-required="true"
                     className={styles.input}
                   />
                 </div>
@@ -276,10 +281,10 @@ const Contact = () => {
                     onChange={handleChange}
                     className={styles.select}
                   >
-                    <option value="Mariage">Mariage & Cérémonie</option>
+                    <option value="Mariage">Mariage &amp; Cérémonie</option>
                     <option value="Famille / Portrait">Séance Famille / Grossesse</option>
-                    <option value="Événementiel">Événement & Soirée</option>
-                    <option value="Immobilier">Immobilier & Architecture</option>
+                    <option value="Événementiel">Événement &amp; Soirée</option>
+                    <option value="Immobilier">Immobilier &amp; Architecture</option>
                     <option value="Autre projet">Autre projet artistique</option>
                   </select>
                 </div>
@@ -308,6 +313,7 @@ const Contact = () => {
                   value={formData.message}
                   onChange={handleChange}
                   required
+                  aria-required="true"
                   className={styles.textarea}
                 />
               </div>
@@ -318,7 +324,7 @@ const Contact = () => {
                 className={`btn-magazine-primary ${styles.submitButton}`}
               >
                 <span>{isSubmitting ? 'Envoi en cours...' : 'Envoyer ma demande'}</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
                   <line x1="22" y1="2" x2="11" y2="13" />
                   <polygon points="22 2 15 22 11 13 2 9 22 2" />
                 </svg>

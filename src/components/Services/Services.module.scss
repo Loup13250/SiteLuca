@@ -13,6 +13,11 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
+  list-style: none;
+
+  > li {
+    display: flex;
+  }
 
   @media (min-width: 768px) {
     grid-template-columns: repeat(2, 1fr);
@@ -24,6 +29,7 @@
 }
 
 .serviceCard {
+  width: 100%;
   background-color: var(--bg-card);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-light);
