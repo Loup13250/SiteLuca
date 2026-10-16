@@ -7,48 +7,6 @@
   margin-bottom: 3.5rem;
 }
 
-/* Filtres */
-.filterTabs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  margin-bottom: 2.5rem;
-
-  @media (min-width: 768px) {
-    margin-bottom: 3.5rem;
-  }
-}
-
-.filterButton {
-  min-height: 44px;
-  padding: 0.55rem 1.35rem;
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-full);
-  cursor: pointer;
-  transition: var(--transition);
-
-  &:hover {
-    color: var(--text-main);
-    border-color: var(--text-muted);
-    background-color: #ffffff;
-  }
-
-  &.activeFilter {
-    color: #ffffff;
-    background-color: var(--text-main);
-    border-color: var(--text-main);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-  }
-}
 
 /* Galerie
    - mobile : carrousel horizontal natif, on le fait défiler du doigt (scroll-snap)

@@ -12,7 +12,7 @@ const About = () => {
               <div className={styles.photo}>
                 <img
                   src={aboutImage}
-                  alt="Portrait de Luca Ferrigno, photographe professionnel en Provence, souriant"
+                  alt="Portrait de Luca Ferrigno, photographe professionnel, souriant"
                   className={styles.portraitImage}
                   width="900"
                   height="1122"

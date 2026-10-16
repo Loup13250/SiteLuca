@@ -12,7 +12,7 @@ const Footer = () => {
         <div className={styles.footerTop}>
           <div className={styles.brandCol}>
             <span className={styles.brandTitle}>Luca Ferrigno</span>
-            <span className={styles.brandSubtitle}>Photographe Professionnel · Provence</span>
+            <span className={styles.brandSubtitle}>Photographe Professionnel</span>
             <p className={styles.brandDesc}>
               Capturer l'émotion sincère, la complicité et la lumière naturelle pour créer 
               un patrimoine visuel intemporel.
@@ -35,7 +35,7 @@ const Footer = () => {
           <div className={styles.servicesCol}>
             <h4 className={styles.colHeading}>Spécialités</h4>
             <ul className={styles.linkList}>
-              <li><a href="#services">Mariages en Provence</a></li>
+              <li><a href="#services">Mariages</a></li>
               <li><a href="#services">Séances Famille &amp; Maternité</a></li>
               <li><a href="#services">Reportages Événementiels</a></li>
               <li><a href="#services">Immobilier &amp; Architecture</a></li>

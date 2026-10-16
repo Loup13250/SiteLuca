@@ -150,7 +150,7 @@ const Hero = () => {
 
         <h1 className={styles.heroTitle}>
           Luca Ferrigno, photographe
-          <span className={styles.heroTitleAccent}> en Provence</span>
+          <span className={styles.heroTitleAccent}> professionnel</span>
         </h1>
 
         <p className={styles.heroSubtitle}>

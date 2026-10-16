@@ -65,7 +65,7 @@ const Header = () => {
         <div className={styles.container}>
           <a href="#hero" className={styles.brand} aria-label="Luca Ferrigno, photographe — retour en haut de page">
             <span className={styles.brandTitle}>Luca Ferrigno</span>
-            <span className={styles.brandSubtitle}>Photographe · Provence</span>
+            <span className={styles.brandSubtitle}>Photographe Professionnel</span>
           </a>
 
           <nav className={styles.desktopNav} aria-label="Navigation principale">

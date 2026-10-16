@@ -115,10 +115,7 @@ const portfolioItems = [
   },
 ];
 
-const categories = ['Tous', ...Array.from(new Set(portfolioItems.map((i) => i.category)))];
-
 const Portfolio = () => {
-  const [activeCategory, setActiveCategory] = useState('Tous');
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [mobileIndex, setMobileIndex] = useState(0);
 
@@ -127,17 +124,9 @@ const Portfolio = () => {
   const closeBtnRef = useRef(null);
   const dialogRef = useRef(null);
 
-  const filteredItems =
-    activeCategory === 'Tous' ? portfolioItems : portfolioItems.filter((item) => item.category === activeCategory);
-  const count = filteredItems.length;
+  const count = portfolioItems.length;
   const isOpen = lightboxIndex !== null;
-  const current = isOpen ? filteredItems[lightboxIndex] : null;
-
-  const changeCategory = (cat) => {
-    setActiveCategory(cat);
-    setMobileIndex(0);
-    gridRef.current?.scrollTo({ left: 0 });
-  };
+  const current = isOpen ? portfolioItems[lightboxIndex] : null;
 
   // Compteur « photo n sur N » du défilement tactile (mobile)
   const handleGridScroll = (e) => {
@@ -177,9 +166,9 @@ const Portfolio = () => {
     if (!isOpen) return;
     [1, -1].forEach((delta) => {
       const img = new Image();
-      img.src = filteredItems[(lightboxIndex + delta + count) % count].full;
+      img.src = portfolioItems[(lightboxIndex + delta + count) % count].full;
     });
-  }, [isOpen, lightboxIndex, filteredItems, count]);
+  }, [isOpen, lightboxIndex, count]);
 
   const handleDialogKeyDown = (e) => {
     if (e.key === 'Escape') {
@@ -218,27 +207,12 @@ const Portfolio = () => {
             Quelques réalisations
           </h2>
           <p className="section-subtitle">
-            Une sélection de mes réalisations photographiques. Touchez ou cliquez sur une photo pour
-            l’agrandir.
+            Une sélection de réalisations photographiques. Touchez ou cliquez sur une photo pour l’agrandir.
           </p>
         </div>
 
-        <div className={styles.filterTabs} role="group" aria-label="Filtrer les photos par catégorie">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              aria-pressed={activeCategory === cat}
-              className={`${styles.filterButton} ${activeCategory === cat ? styles.activeFilter : ''}`}
-              onClick={() => changeCategory(cat)}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
         <ul className={styles.galleryGrid} ref={gridRef} onScroll={handleGridScroll} aria-label="Photos du portfolio">
-          {filteredItems.map((item, index) => (
+          {portfolioItems.map((item, index) => (
             <li key={item.id} className={styles.galleryItem}>
               <button
                 type="button"
@@ -261,10 +235,9 @@ const Portfolio = () => {
                   />
                 </span>
                 <span className={styles.galleryOverlay}>
-                  <span className={styles.galleryCategory}>{item.category}</span>
                   <span className={styles.galleryTitle}>{item.title}</span>
                 </span>
-                <span className="visually-hidden">Agrandir la photo</span>
+                <span className="visually-hidden">Agrandir la photo : {item.title}</span>
               </button>
             </li>
           ))}
@@ -374,7 +347,6 @@ const Portfolio = () => {
 
             <div className={styles.lightboxCaption} aria-live="polite">
               <div>
-                <span className={styles.captionCategory}>{current.category}</span>
                 <p className={styles.captionTitle}>{current.title}</p>
               </div>
               <p className={styles.captionCounter}>
