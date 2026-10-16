@@ -12,55 +12,45 @@ import image8 from '../../assets/images/carousel/8.webp';
 
 const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const intervalRef = useRef(null); // Référence pour stocker l'intervalle
+  const intervalRef = useRef(null);
   
   const slides = [
-    image1,
-    image2,
-    image3,
-    image4,
-    image5,
-    image6,
-    image7,
-    image8
+    { src: image1, caption: "Mariages & Émotions" },
+    { src: image2, caption: "Lumières de Provence" },
+    { src: image3, caption: "Instants en Plein Air" },
+    { src: image4, caption: "Voyages & Aventures" },
+    { src: image5, caption: "Mouvement & Passion" },
+    { src: image6, caption: "Événements Nocturnes" },
+    { src: image7, caption: "Scènes & Vibrations" },
+    { src: image8, caption: "Convivialité & Partage" }
   ];
 
-  // Fonction pour démarrer/redémarrer le minuteur
   const startTimer = useCallback(() => {
-    // Nettoyer l'ancien intervalle s'il existe
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
     }
-    
-    // Créer un nouvel intervalle
     intervalRef.current = setInterval(() => {
       setCurrentSlide(prev => (prev + 1) % slides.length);
-    }, 5000);
+    }, 6000);
   }, [slides.length]);
 
-  // Fonction pour passer à la diapositive suivante
   const nextSlide = useCallback(() => {
     setCurrentSlide(prev => (prev + 1) % slides.length);
-    startTimer(); // Redémarrer le minuteur
+    startTimer();
   }, [slides.length, startTimer]);
 
-  // Fonction pour passer à la diapositive précédente
   const prevSlide = useCallback(() => {
     setCurrentSlide(prev => (prev - 1 + slides.length) % slides.length);
-    startTimer(); // Redémarrer le minuteur
+    startTimer();
   }, [slides.length, startTimer]);
 
-  // Fonction pour aller à une diapositive spécifique
   const goToSlide = useCallback((index) => {
     setCurrentSlide(index);
-    startTimer(); // Redémarrer le minuteur
+    startTimer();
   }, [startTimer]);
 
-  // Démarrer le minuteur au chargement du composant
   useEffect(() => {
     startTimer();
-    
-    // Nettoyer l'intervalle lorsque le composant est démonté
     return () => {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
@@ -69,49 +59,113 @@ const Hero = () => {
   }, [startTimer]);
 
   return (
-    <section id="hero" className={styles.heroSection}>
+    <section id="hero" className={styles.heroSection} aria-label="Accueil et Galerie vedette">
       {slides.map((slide, index) => (
         <div 
           key={index}
           className={`${styles.carouselSlide} ${index === currentSlide ? styles.active : ''}`}
-          style={{ backgroundImage: `url(${slide})` }}
-        ></div>
+          style={{ backgroundImage: `url(${slide.src})` }}
+          role="img"
+          aria-label={slide.caption}
+        />
       ))}
       
       <div className={styles.carouselOverlay}></div>
       
-      <div className={styles.carouselContent}>
-        <h1 className={styles.title}>Luca Ferrigno</h1>
-        <p className={styles.subtitle}>Photographe professionnel capturant vos plus beaux moments avec style et émotion</p>
+      <div className={styles.heroContent}>
+        <div className={styles.editorialBadge}>
+          <span className={styles.badgePulse}></span>
+          <span>Saison 2026/2027 · Réservations Ouvertes · Provence & PACA</span>
+        </div>
+
+        <h1 className={styles.heroTitle}>
+          L'art de figer l'éphémère <br />
+          <span className={styles.heroTitleAccent}>et la lumière naturelle.</span>
+        </h1>
+
+        <p className={styles.heroSubtitle}>
+          Luca Ferrigno — Photographe d'auteur à Miramas, Istres et Saint-Chamas. 
+          Des clichés authentiques, vivants et poétiques pour immortaliser vos plus précieux souvenirs.
+        </p>
+
         <div className={styles.buttonGroup}>
-          <Link to="portfolio" smooth={true} duration={500} offset={-80} className={styles.primaryButton}>
-            Découvrir mon travail
+          <Link to="portfolio" smooth={true} duration={600} offset={-80} className={styles.primaryButton}>
+            <span>Découvrir le Portfolio</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
           </Link>
-          <Link to="contact" smooth={true} duration={500} offset={-80} className={styles.secondaryButton}>
-            Me contacter
+          <Link to="contact" smooth={true} duration={600} offset={-80} className={styles.secondaryButton}>
+            <span>Réserver une Séance</span>
           </Link>
         </div>
       </div>
-      
-      <div className={styles.carouselArrow} onClick={prevSlide}>
-        <svg xmlns="http://www.w3.org/2000/svg" className={styles.arrowIcon} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
-        </svg>
+
+      {/* Slide Navigation Controls */}
+      <div className={styles.carouselControls}>
+        <button 
+          type="button" 
+          className={styles.controlArrow} 
+          onClick={prevSlide}
+          aria-label="Image précédente"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div className={styles.slideCounter}>
+          <span className={styles.currentNum}>{String(currentSlide + 1).padStart(2, '0')}</span>
+          <span className={styles.counterDivider}>/</span>
+          <span className={styles.totalNum}>{String(slides.length).padStart(2, '0')}</span>
+        </div>
+
+        <button 
+          type="button" 
+          className={styles.controlArrow} 
+          onClick={nextSlide}
+          aria-label="Image suivante"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       </div>
-      <div className={`${styles.carouselArrow} ${styles.next}`} onClick={nextSlide}>
-        <svg xmlns="http://www.w3.org/2000/svg" className={styles.arrowIcon} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-        </svg>
-      </div>
-      
-      <div className={styles.carouselIndicators}>
+
+      {/* Indicators Progress Bar */}
+      <div className={styles.indicatorsWrap}>
         {slides.map((_, index) => (
-          <div 
+          <button
             key={index}
-            className={`${styles.carouselIndicator} ${index === currentSlide ? styles.active : ''}`}
+            type="button"
+            className={`${styles.indicatorBar} ${index === currentSlide ? styles.active : ''}`}
             onClick={() => goToSlide(index)}
-          ></div>
+            aria-label={`Aller à la diapositive ${index + 1}`}
+          />
         ))}
+      </div>
+
+      {/* Highlights Bar */}
+      <div className={styles.highlightsBar}>
+        <div className={styles.highlightItem}>
+          <span className={styles.highlightLabel}>Mariages</span>
+          <span className={styles.highlightDesc}>Reportages d'exception</span>
+        </div>
+        <div className={styles.highlightDivider}></div>
+        <div className={styles.highlightItem}>
+          <span className={styles.highlightLabel}>Portraits</span>
+          <span className={styles.highlightDesc}>Famille & Grossesse</span>
+        </div>
+        <div className={styles.highlightDivider}></div>
+        <div className={styles.highlightItem}>
+          <span className={styles.highlightLabel}>Événements</span>
+          <span className={styles.highlightDesc}>Festivals & Soirées</span>
+        </div>
+        <div className={styles.highlightDivider}></div>
+        <div className={styles.highlightItem}>
+          <span className={styles.highlightLabel}>Immobilier</span>
+          <span className={styles.highlightDesc}>Mise en valeur haut de gamme</span>
+        </div>
       </div>
     </section>
   );

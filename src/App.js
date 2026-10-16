@@ -5,21 +5,27 @@ import Services from './components/Services/Services';
 import Portfolio from './components/Portfolio/Portfolio';
 import About from './components/About/About';
 import Testimonials from './components/Testimonials/Testimonials';
+import FAQ from './components/FAQ/FAQ';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
 import './index.scss';
+
 function App() {
   return (
-	<>
-	  <Header />
-	  <Hero />
-	  <Services />
-	  <Portfolio />
-	  <About />
-	  <Testimonials />
-	  <Contact />
-	  <Footer />
-	</>
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Services />
+        <Portfolio />
+        <About />
+        <Testimonials />
+        <FAQ />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }
+
 export default App;

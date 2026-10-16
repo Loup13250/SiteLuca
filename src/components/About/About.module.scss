@@ -1,103 +1,169 @@
 .aboutSection {
-  padding: 5rem 0;
-  background-color: white;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
 }
 
-.container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 1rem;
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  align-items: center;
+
+  @media (min-width: 992px) {
+    grid-template-columns: 1.05fr 1.2fr;
+    gap: 5.5rem;
+  }
 }
 
-.content {
+/* Portrait Column with Offset Frame */
+.imageCol {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 3rem;
-  
-  @media (min-width: 768px) {
-    flex-direction: row;
-    align-items: center;
-  }
+  justify-content: center;
 }
 
-.imageContainer {
+.imageFrame {
+  position: relative;
   width: 100%;
-  
-  @media (min-width: 768px) {
-    width: 50%;
+  max-width: 480px;
+}
+
+.frameBorder {
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  right: 16px;
+  bottom: 16px;
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 1;
+
+  @media (max-width: 768px) {
+    display: none;
   }
 }
 
-.image {
+.portraitImage {
+  position: relative;
   width: 100%;
   height: auto;
+  max-height: 620px;
   object-fit: cover;
-  border-radius: 0.5rem;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  max-height: 600px;
+  object-position: top center;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  z-index: 2;
+  display: block;
 }
 
-.textContent {
-  width: 100%;
-  
-  @media (min-width: 768px) {
-    width: 50%;
-  }
+.imageTag {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.15rem;
+  background-color: rgba(21, 22, 24, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-full);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.tagDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-gold);
+}
+
+/* Text Column */
+.textCol {
+  display: flex;
+  flex-direction: column;
 }
 
 .title {
-  font-size: 2rem;
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: 2.35rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.2;
   margin-bottom: 1.5rem;
-  font-family: 'Playfair Display', serif;
-  color: #1f2937;
-  
+
   @media (min-width: 768px) {
-    font-size: 2.5rem;
+    font-size: 3rem;
   }
 }
 
-.paragraph {
-  color: #4b5563;
-  margin-bottom: 1.5rem;
-  font-size: 1.125rem;
+.titleItalic {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-gold);
+}
+
+.leadText {
+  font-size: 1.15rem;
+  color: var(--text-main);
   line-height: 1.7;
+  margin-bottom: 1.25rem;
+  font-weight: 400;
 }
 
-.features {
+.bodyText {
+  font-size: 0.975rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 1.15rem;
+}
+
+/* Stats */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 2.25rem 0 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-light);
+
+  @media (max-width: 576px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.statCard {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-top: 2rem;
+  flex-direction: column;
 }
 
-.feature {
-  display: flex;
-  align-items: center;
-}
-
-.featureIcon {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 9999px;
-  background-color: #fef3c7;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 1rem;
-}
-
-.icon {
-  height: 1.5rem;
-  width: 1.5rem;
-  color: #d97706;
-}
-
-.featureTitle {
+.statNumber {
+  font-family: var(--font-serif);
+  font-size: 2rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--text-main);
+  line-height: 1;
+  margin-bottom: 0.35rem;
 }
 
-.featureText {
-  color: #4b5563;
+.statLabel {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.actionWrap {
+  margin-top: 0.5rem;
 }

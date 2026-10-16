@@ -1,13 +1,30 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-scroll';
 import styles from './Header.module.scss';
 
 const Header = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 40) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const toggleMobileMenu = () => {
-    setMobileMenuOpen(!mobileMenuOpen);
-    document.body.style.overflow = mobileMenuOpen ? '' : 'hidden';
+    setMobileMenuOpen(prev => {
+      const nextState = !prev;
+      document.body.style.overflow = nextState ? 'hidden' : '';
+      return nextState;
+    });
   };
 
   const closeMobileMenu = () => {
@@ -17,63 +34,114 @@ const Header = () => {
 
   return (
     <>
-      <nav className={styles.nav} role="navigation" aria-label="Menu principal">
+      <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`} role="banner">
         <div className={styles.container}>
-          <button 
-            type="button" 
-            className={styles.logo} 
-            aria-label="Accueil"
+          <button
+            type="button"
+            className={styles.brand}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label="Luca Ferrigno - Retour en haut de page"
           >
-            <div className={styles.logoText}>
-              <span className={styles.logoInitial}>L</span>
-              <span className={styles.logoSeparator} aria-hidden="true"></span>
-              <span className={styles.logoInitial}>F</span>
-            </div>
+            <span className={styles.brandTitle}>Luca Ferrigno</span>
+            <span className={styles.brandSubtitle}>Photographe · Provence</span>
           </button>
-          <div className={styles.desktopMenu}>
-            <Link to="hero" smooth={true} duration={500} offset={-80}>Accueil</Link>
-            <Link to="services" smooth={true} duration={500} offset={-80}>Services</Link>
-            <Link to="portfolio" smooth={true} duration={500} offset={-80}>Portfolio</Link>
-            <Link to="about" smooth={true} duration={500} offset={-80}>À propos</Link>
-            <Link to="contact" smooth={true} duration={500} offset={-80}>Contact</Link>
-          </div>
-          <button 
-            className={styles.mobileMenuButton} 
-            onClick={toggleMobileMenu} 
-            aria-expanded={mobileMenuOpen} 
-            aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className={styles.menuIcon} fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <title>Icône menu</title>
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-        </div>
-      </nav>
 
-      {/* Mobile Menu */}
-      <div 
-        className={`${styles.mobileMenuOverlay} ${mobileMenuOpen ? styles.active : ''}`} 
-        onClick={closeMobileMenu} 
+          <nav className={styles.desktopNav} role="navigation" aria-label="Navigation principale">
+            <Link to="hero" smooth={true} duration={600} offset={-80} className={styles.navLink}>
+              Accueil
+            </Link>
+            <Link to="services" smooth={true} duration={600} offset={-80} className={styles.navLink}>
+              Prestations
+            </Link>
+            <Link to="portfolio" smooth={true} duration={600} offset={-80} className={styles.navLink}>
+              Portfolio
+            </Link>
+            <Link to="about" smooth={true} duration={600} offset={-80} className={styles.navLink}>
+              L'Artiste
+            </Link>
+            <Link to="testimonials" smooth={true} duration={600} offset={-80} className={styles.navLink}>
+              Témoignages
+            </Link>
+            <Link to="faq" smooth={true} duration={600} offset={-80} className={styles.navLink}>
+              FAQ
+            </Link>
+          </nav>
+
+          <div className={styles.headerRight}>
+            <Link
+              to="contact"
+              smooth={true}
+              duration={600}
+              offset={-80}
+              className={styles.headerCta}
+            >
+              Contact & Devis
+            </Link>
+
+            <button
+              type="button"
+              className={styles.mobileMenuToggle}
+              onClick={toggleMobileMenu}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            >
+              <span className={`${styles.hamburgerLine} ${mobileMenuOpen ? styles.lineTop : ''}`}></span>
+              <span className={`${styles.hamburgerLine} ${mobileMenuOpen ? styles.lineBottom : ''}`}></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Drawer */}
+      <div
+        className={`${styles.mobileDrawerOverlay} ${mobileMenuOpen ? styles.active : ''}`}
+        onClick={closeMobileMenu}
         aria-hidden={!mobileMenuOpen}
-      ></div>
-      <div className={`${styles.mobileMenu} ${mobileMenuOpen ? styles.active : ''}`} role="menu">
-        <div className={styles.mobileMenuHeader}>
-          <span className={styles.mobileMenuTitle}>Menu</span>
-          <button className={styles.closeButton} onClick={closeMobileMenu} aria-label="Fermer le menu">
-            <svg xmlns="http://www.w3.org/2000/svg" className={styles.closeIcon} fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <title>Icône fermeture</title>
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+      />
+      
+      <div className={`${styles.mobileDrawer} ${mobileMenuOpen ? styles.active : ''}`} role="dialog" aria-modal="true">
+        <div className={styles.drawerHeader}>
+          <div className={styles.drawerBrand}>
+            <span>Luca Ferrigno</span>
+            <small>Photographe</small>
+          </div>
+          <button
+            type="button"
+            className={styles.closeDrawerButton}
+            onClick={closeMobileMenu}
+            aria-label="Fermer le menu"
+          >
+            ✕
           </button>
         </div>
-        <div className={styles.mobileMenuLinks}>
-          <Link to="hero" smooth={true} duration={500} offset={-80} onClick={closeMobileMenu}>Accueil</Link>
-          <Link to="services" smooth={true} duration={500} offset={-80} onClick={closeMobileMenu}>Services</Link>
-          <Link to="portfolio" smooth={true} duration={500} offset={-80} onClick={closeMobileMenu}>Portfolio</Link>
-          <Link to="about" smooth={true} duration={500} offset={-80} onClick={closeMobileMenu}>À propos</Link>
-          <Link to="contact" smooth={true} duration={500} offset={-80} onClick={closeMobileMenu}>Contact</Link>
+
+        <nav className={styles.drawerLinks}>
+          <Link to="hero" smooth={true} duration={600} offset={-80} onClick={closeMobileMenu}>
+            <span>01</span> Accueil
+          </Link>
+          <Link to="services" smooth={true} duration={600} offset={-80} onClick={closeMobileMenu}>
+            <span>02</span> Prestations
+          </Link>
+          <Link to="portfolio" smooth={true} duration={600} offset={-80} onClick={closeMobileMenu}>
+            <span>03</span> Portfolio
+          </Link>
+          <Link to="about" smooth={true} duration={600} offset={-80} onClick={closeMobileMenu}>
+            <span>04</span> L'Artiste
+          </Link>
+          <Link to="testimonials" smooth={true} duration={600} offset={-80} onClick={closeMobileMenu}>
+            <span>05</span> Témoignages
+          </Link>
+          <Link to="faq" smooth={true} duration={600} offset={-80} onClick={closeMobileMenu}>
+            <span>06</span> FAQ
+          </Link>
+          <Link to="contact" smooth={true} duration={600} offset={-80} onClick={closeMobileMenu} className={styles.drawerCta}>
+            Prendre contact
+          </Link>
+        </nav>
+
+        <div className={styles.drawerFooter}>
+          <p>Saint-Chamas · Miramas · Istres · PACA</p>
+          <a href="tel:+33612345678">+33 6 12 34 56 78</a>
         </div>
       </div>
     </>
