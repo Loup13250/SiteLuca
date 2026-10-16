@@ -62,11 +62,15 @@ const Contact = () => {
       subject: `[${formData.serviceType}] Nouvelle demande de ${formData.name}`
     };
     
+    const serviceId = import.meta.env?.VITE_EMAILJS_SERVICE_ID || process.env?.REACT_APP_EMAILJS_SERVICE_ID || 'service_ck9usjd';
+    const templateId = import.meta.env?.VITE_EMAILJS_TEMPLATE_ID || process.env?.REACT_APP_EMAILJS_TEMPLATE_ID || 'template_wd9nr2d';
+    const publicKey = import.meta.env?.VITE_EMAILJS_PUBLIC_KEY || process.env?.REACT_APP_EMAILJS_PUBLIC_KEY || 'yezRVIH2vdIVfHmj9';
+
     emailjs.send(
-      process.env.REACT_APP_EMAILJS_SERVICE_ID,
-      process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
+      serviceId,
+      templateId,
       templateParams,
-      process.env.REACT_APP_EMAILJS_PUBLIC_KEY
+      publicKey
     )
     .then(
       () => {
