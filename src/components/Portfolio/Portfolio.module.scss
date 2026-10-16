@@ -7,6 +7,17 @@
   margin-bottom: 3.5rem;
 }
 
+.sectionKicker {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent-gold);
+  margin-bottom: 0.85rem;
+}
+
 
 /* Galerie
    - mobile : carrousel horizontal natif, on le fait défiler du doigt (scroll-snap)

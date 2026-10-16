@@ -90,56 +90,51 @@
   align-items: center;
 }
 
-.editorialBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.5rem 1.25rem;
-  border-radius: var(--radius-full);
-  background-color: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+.heroKicker {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #ffffff;
-  margin-bottom: 2rem;
-}
-
-.badgeDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: #d9b48a;
-  flex-shrink: 0;
+  color: #eedcc6;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
 .heroTitle {
   font-family: var(--font-serif);
-  font-size: 2.85rem;
+  font-size: 3rem;
   font-weight: 500;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -0.02em;
   color: #ffffff;
   margin-bottom: 1.5rem;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
 
   @media (min-width: 768px) {
-    font-size: 4.5rem;
+    font-size: 4.8rem;
   }
 
   @media (min-width: 1024px) {
-    font-size: 5.25rem;
+    font-size: 5.6rem;
   }
 }
 
 .heroTitleAccent {
+  display: block;
+  font-family: var(--font-serif);
   font-style: italic;
+  font-size: 1.65rem;
   font-weight: 400;
-  color: #f2e4d2;
+  color: #f7ebe0;
+  margin-top: 0.5rem;
+  letter-spacing: 0;
+  line-height: 1.25;
+
+  @media (min-width: 768px) {
+    font-size: 2.25rem;
+    margin-top: 0.75rem;
+  }
 }
 
 .heroSubtitle {

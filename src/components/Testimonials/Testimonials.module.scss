@@ -7,28 +7,15 @@
   margin-bottom: 4.5rem;
 }
 
-.ratingBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 1rem;
-  padding: 0.5rem 1.25rem;
-  border-radius: var(--radius-full);
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-light);
-}
-
-.stars {
-  color: var(--accent-gold);
-  font-size: 1rem;
-  letter-spacing: 2px;
-}
-
-.ratingText {
+.sectionKicker {
+  display: inline-block;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent-gold);
+  margin-bottom: 0.85rem;
 }
 
 .testimonialsGrid {
@@ -52,24 +39,18 @@
   background-color: var(--bg-card);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
-  padding: 2.5rem 2rem;
+  padding: 2.5rem 2.25rem 2rem;
   display: flex;
   flex-direction: column;
   transition: var(--transition);
   box-shadow: var(--shadow-subtle);
+  position: relative;
 
   &:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-hover);
-    border-color: rgba(166, 124, 82, 0.35);
+    border-color: rgba(133, 96, 58, 0.4);
   }
-}
-
-.cardHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.5rem;
 }
 
 .quoteMark {
@@ -77,65 +58,44 @@
   font-size: 3.5rem;
   line-height: 1;
   color: var(--accent-gold);
-  opacity: 0.7;
-}
-
-.cardStars {
-  color: var(--accent-gold);
-  font-size: 0.9rem;
-  letter-spacing: 2px;
+  opacity: 0.5;
+  margin-bottom: 0.75rem;
 }
 
 .quoteText {
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-style: italic;
   line-height: 1.7;
   color: var(--text-main);
-  margin-bottom: 2rem;
+  margin: 0 0 2rem;
   flex: 1;
 }
 
 .cardFooter {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding-top: 1.5rem;
+  justify-content: space-between;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--border-light);
-}
-
-.authorAvatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background-color: var(--accent-gold-soft);
-  color: var(--accent-gold);
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .authorDetails {
   display: flex;
   flex-direction: column;
+  gap: 0.2rem;
 }
 
 .authorName {
   font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 600;
+  font-style: normal;
   color: var(--text-main);
 }
 
 .authorContext {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-}
-
-.authorDate {
-  font-size: 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
   color: var(--text-muted);
 }

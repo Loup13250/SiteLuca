@@ -202,12 +202,12 @@ const Portfolio = () => {
     <section id="portfolio" className={`section ${styles.portfolioSection}`} aria-labelledby="portfolio-title">
       <div className="container">
         <div className={styles.header}>
-          <span className="section-tag">Portfolio</span>
+          <span className={styles.sectionKicker}>Galerie &amp; Séries</span>
           <h2 id="portfolio-title" className="section-title">
-            Quelques réalisations
+            Instants choisis
           </h2>
           <p className="section-subtitle">
-            Une sélection de réalisations photographiques. Touchez ou cliquez sur une photo pour l’agrandir.
+            La spontanéité d’un rire, la douceur d’un contre-jour, l’énergie d’un lieu. Touchez ou cliquez sur une image pour l’ouvrir en plein écran.
           </p>
         </div>
 

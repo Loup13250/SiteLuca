@@ -9,11 +9,13 @@ const FAQ = () => {
     <section id="faq" className={`section ${styles.faqSection}`} aria-labelledby="faq-title">
       <div className="container">
         <div className={styles.header}>
-          <span className="section-tag">FAQ</span>
+          <span className="section-tag">Questions &amp; Réponses</span>
           <h2 id="faq-title" className="section-title">
-            Questions fréquentes
+            Tout ce que vous aimeriez savoir
           </h2>
-          <p className="section-subtitle">Les réponses aux questions les plus courantes avant de réserver.</p>
+          <p className="section-subtitle">
+            Organisation du jour J, délais de livraison, déplacements : les réponses simples et transparentes aux questions que vous me posez le plus souvent.
+          </p>
         </div>
 
         <div className={styles.faqList}>

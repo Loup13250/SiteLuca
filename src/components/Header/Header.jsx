@@ -7,7 +7,7 @@ const links = [
   { href: '#services', label: 'Prestations' },
   { href: '#portfolio', label: 'Portfolio' },
   { href: '#about', label: "L'artiste" },
-  { href: '#testimonials', label: 'Avis' },
+  { href: '#testimonials', label: 'Témoignages' },
   { href: '#faq', label: 'FAQ' },
 ];
 

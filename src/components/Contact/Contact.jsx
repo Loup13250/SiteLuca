@@ -104,11 +104,10 @@ const Contact = () => {
     <section id="contact" className={`section ${styles.contactSection}`} aria-label="Contact et Réservation">
       <div className="container">
         <div className={styles.header}>
-          <span className="section-tag">Échange & Disponibilités</span>
-          <h2 className="section-title">Donnons vie à vos souvenirs</h2>
+          <span className="section-tag">Contact &amp; Échange</span>
+          <h2 className="section-title">Parlez-moi de votre projet</h2>
           <p className="section-subtitle">
-            Parlez-moi de votre projet, de vos envies ou de votre date. 
-            Je serai ravi de faire votre connaissance et de vous accompagner.
+            Une date, un lieu en tête ou une simple question ? Envoyez-moi un message ou contactez-moi par WhatsApp, je vous réponds personnellement avec grand plaisir.
           </p>
         </div>
         
