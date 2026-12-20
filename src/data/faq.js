@@ -17,7 +17,7 @@ export const faqItems = [
     id: 3,
     question: 'Sous quelle forme recevons-nous nos photos ?',
     answer:
-      "Les photos sélectionnées et retouchées vous sont transmises en haute définition, prêtes à être partagées ou imprimées. Les modalités exactes sont détaillées dans le devis.",
+      "Les photos sélectionnées et retouchées vous sont transmises en haute définition, prêtes à être partagées ou imprimées. Je précise toujours les modalités avant le shooting. La plupart de mes prestations sont rendues dans une galerie privée en ligne ; en option, je propose aussi des impressions (cadres, livres photo…) réalisées avec mon imprimeur.",
   },
   {
     id: 4,
