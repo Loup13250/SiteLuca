@@ -81,7 +81,7 @@ const Library = () => {
           <div className={styles.bar}>
             <h3>{category.title}</h3>
             <button type="button" className={styles.action} onClick={askQuote}>Demander un devis</button>
-            <button type="button" className={styles.action} onClick={close} aria-label="Fermer">✕</button>
+            <button type="button" className={styles.closeBtn} onClick={close} aria-label="Fermer">✕</button>
           </div>
 
           {category.groups.length > 0 && (
