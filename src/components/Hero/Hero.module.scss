@@ -51,7 +51,9 @@
     transform: scale(1.06);
   }
 
-  .carouselSlide.active .slideImage {
+  // La photo qui part (.leaving) garde la même animation : elle ne revient pas en arrière pendant le fondu.
+  .carouselSlide.active .slideImage,
+  .carouselSlide.leaving .slideImage {
     animation: kenBurns 9s ease-out forwards;
   }
 }

@@ -148,7 +148,17 @@ const AUTOPLAY_MS = 4000;
 
 const Hero = () => {
   const total = slides.length;
-  const [current, setCurrent] = useState(0);
+  // On retient aussi la photo qui part : elle garde son zoom pendant le fondu, sans revenir en arrière.
+  const [pos, setPos] = useState({ current: 0, previous: null });
+  const { current, previous } = pos;
+  const setCurrent = useCallback(
+    (target) =>
+      setPos((p) => {
+        const value = typeof target === 'function' ? target(p.current) : target;
+        return value === p.current ? p : { current: value, previous: p.current };
+      }),
+    []
+  );
   const [playing, setPlaying] = useState(true); // l'utilisateur peut mettre en pause
   const [hovered, setHovered] = useState(false); // pause temporaire (survol / focus)
 
@@ -165,8 +175,8 @@ const Hero = () => {
     return () => clearTimeout(id);
   }, [current, playing, hovered, total]);
 
-  const next = useCallback(() => setCurrent((c) => (c + 1) % total), [total]);
-  const prev = useCallback(() => setCurrent((c) => (c - 1 + total) % total), [total]);
+  const next = useCallback(() => setCurrent((c) => (c + 1) % total), [setCurrent, total]);
+  const prev = useCallback(() => setCurrent((c) => (c - 1 + total) % total), [setCurrent, total]);
 
   const swipe = useSwipe({ onSwipeLeft: next, onSwipeRight: prev });
 
@@ -176,7 +186,8 @@ const Hero = () => {
   };
 
   // On ne charge que la diapositive affichée et ses voisines (économie de données sur mobile).
-  const shouldLoad = (i) => i === current || i === (current + 1) % total || i === (current - 1 + total) % total;
+  const shouldLoad = (i) =>
+    i === current || i === previous || i === (current + 1) % total || i === (current - 1 + total) % total;
 
   return (
     <section
@@ -197,7 +208,7 @@ const Hero = () => {
           return (
             <div
               key={index}
-              className={`${styles.carouselSlide} ${active ? styles.active : ''}`}
+              className={`${styles.carouselSlide} ${active ? styles.active : ''} ${index === previous ? styles.leaving : ''}`}
               role="group"
               aria-roledescription="diapositive"
               aria-label={`${index + 1} sur ${total}`}
