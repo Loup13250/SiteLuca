@@ -29,7 +29,7 @@ export const faqItems = [
     id: 5,
     question: 'Comment réserver une prestation ?',
     answer:
-      "Envoyez-moi votre demande avec le formulaire de contact en précisant le type de prestation, la date ou la période envisagée et quelques mots sur votre projet. Vous pouvez aussi me contacter directement par message : c'est là que je réponds le plus vite. Je vous réponds personnellement pour en discuter et vous proposer un devis.",
+      "Envoyez-moi votre demande avec le formulaire de contact en précisant le type de prestation, la date ou la période envisagée et quelques mots sur votre projet. Vous pouvez aussi me contacter directement par message. Je vous réponds personnellement pour en discuter et vous proposer un devis.",
     showContact: true, // affiche le numéro cliquable et le bouton vers la section Contact
   },
 ];
