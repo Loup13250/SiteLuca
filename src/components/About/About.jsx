@@ -15,7 +15,7 @@ const About = () => {
                   alt="Portrait de Luca Ferrigno, photographe professionnel, souriant"
                   className={styles.portraitImage}
                   width="900"
-                  height="1122"
+                  height="1350"
                   loading="lazy"
                   decoding="async"
                 />
