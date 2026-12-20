@@ -2,17 +2,37 @@ import React, { useState, useEffect, useCallback } from 'react';
 import styles from './Hero.module.scss';
 import useSwipe from '../../hooks/useSwipe';
 
-import s1 from '../../assets/images/carousel/1.webp';
-import s2 from '../../assets/images/carousel/2.webp';
-import s3 from '../../assets/images/carousel/3.webp';
-import s4 from '../../assets/images/carousel/4.webp';
-import s5 from '../../assets/images/carousel/5.webp';
-import s6 from '../../assets/images/carousel/6.webp';
-import s7 from '../../assets/images/carousel/7.webp';
-import s8 from '../../assets/images/carousel/8.webp';
-import m1 from '../../assets/images/carousel/1-sm.webp';
+import fn7 from '../../assets/images/carousel/n7.webp';
+import fn8 from '../../assets/images/carousel/n8.webp';
+import fn9 from '../../assets/images/carousel/n9.webp';
+import fn10 from '../../assets/images/carousel/n10.webp';
+import fn11 from '../../assets/images/carousel/n11.webp';
+import fn12 from '../../assets/images/carousel/n12.webp';
+import fn13 from '../../assets/images/carousel/n13.webp';
+import fn14 from '../../assets/images/carousel/n14.webp';
+import fn15 from '../../assets/images/carousel/n15.webp';
+import fn16 from '../../assets/images/carousel/n16.webp';
+import fn17 from '../../assets/images/carousel/n17.webp';
+import fn18 from '../../assets/images/carousel/n18.webp';
+import f2 from '../../assets/images/carousel/2.webp';
+import f4 from '../../assets/images/carousel/4.webp';
+import f5 from '../../assets/images/carousel/5.webp';
+import f6 from '../../assets/images/carousel/6.webp';
+import f7 from '../../assets/images/carousel/7.webp';
+import f8 from '../../assets/images/carousel/8.webp';
+import mn7 from '../../assets/images/carousel/n7-sm.webp';
+import mn8 from '../../assets/images/carousel/n8-sm.webp';
+import mn9 from '../../assets/images/carousel/n9-sm.webp';
+import mn10 from '../../assets/images/carousel/n10-sm.webp';
+import mn11 from '../../assets/images/carousel/n11-sm.webp';
+import mn12 from '../../assets/images/carousel/n12-sm.webp';
+import mn13 from '../../assets/images/carousel/n13-sm.webp';
+import mn14 from '../../assets/images/carousel/n14-sm.webp';
+import mn15 from '../../assets/images/carousel/n15-sm.webp';
+import mn16 from '../../assets/images/carousel/n16-sm.webp';
+import mn17 from '../../assets/images/carousel/n17-sm.webp';
+import mn18 from '../../assets/images/carousel/n18-sm.webp';
 import m2 from '../../assets/images/carousel/2-sm.webp';
-import m3 from '../../assets/images/carousel/3-sm.webp';
 import m4 from '../../assets/images/carousel/4-sm.webp';
 import m5 from '../../assets/images/carousel/5-sm.webp';
 import m6 from '../../assets/images/carousel/6-sm.webp';
@@ -20,48 +40,109 @@ import m7 from '../../assets/images/carousel/7-sm.webp';
 import m8 from '../../assets/images/carousel/8-sm.webp';
 
 // Textes alternatifs décrivant réellement chaque photo (accessibilité + SEO image).
-const slides = [
+const allSlides = [
   {
-    full: s1,
-    small: m1,
-    alt: "Photographie en noir et blanc d'un escalier de pierre menant à un viaduc et à une tour d'horloge dans un village",
+    full: fn7,
+    small: mn7,
+    alt: "Deux femmes déguisées en rennes de Noël, bois et chapeaux hauts-de-forme, devant des guirlandes lumineuses dorées",
   },
   {
-    full: s2,
+    full: fn8,
+    small: mn8,
+    alt: "Villa contemporaine avec grande piscine à débordement et terrasse en pierre, sous un ciel bleu",
+  },
+  {
+    full: fn9,
+    small: mn9,
+    alt: "Jeune femme aux bras levés, écharpe « Birthday Girl », entourée d'invités et de fontaines d'étincelles lors d'un anniversaire",
+  },
+  {
+    full: fn10,
+    small: mn10,
+    alt: "DJ en casquette aux platines, entouré de fêtards qui éclairent avec leurs téléphones, devant une enseigne néon rouge",
+  },
+  {
+    full: fn11,
+    small: mn11,
+    alt: "DJ en chapeau et lunettes de soleil derrière ses platines, en plein air dans la neige",
+  },
+  {
+    full: fn12,
+    small: mn12,
+    alt: "Foule de jeunes les bras levés dans des jets de mousse, de nuit, devant la scène",
+  },
+  {
+    full: fn13,
+    small: mn13,
+    alt: "Deux guitaristes sur scène dans la fumée et les lumières rouges d'un concert",
+  },
+  {
+    full: fn14,
+    small: mn14,
+    alt: "Cérémonie de mariage en extérieur : le marié sourit pendant que la mariée tient le coussin des alliances",
+  },
+  {
+    full: fn15,
+    small: mn15,
+    alt: "Cérémonie de mariage à la mairie : les mariés de dos face à la maire qui lit l'acte, en écharpe tricolore",
+  },
+  {
+    full: fn16,
+    small: mn16,
+    alt: "Cérémonie au bord de l'eau : un homme en costume turquoise au micro et une femme en robe violette sous une arche fleurie, devant les invités",
+  },
+  {
+    full: fn17,
+    small: mn17,
+    alt: "Portrait d'un bébé aux yeux bleus et aux cheveux bouclés, avec une tétine et un nœud papillon bleu",
+  },
+  {
+    full: fn18,
+    small: mn18,
+    alt: "Cavalier en costume bleu sur un cheval blanc au galop, lance à la main, devant un public à l'ombre des platanes",
+  },
+  {
+    full: f2,
     small: m2,
     alt: "Concert en plein air : un violoniste et une accordéoniste sous une ombrelle rouge, entourés de fleurs lumineuses rouges, devant deux spectateurs assis dans l'herbe",
   },
   {
-    full: s3,
-    small: m3,
-    alt: "Match de rugby en plein soleil : des joueurs en maillot vert s'élancent sur la pelouse d'un stade",
-  },
-  {
-    full: s4,
+    full: f4,
     small: m4,
     alt: "Villa contemporaine avec piscine et jardin planté d'oliviers sous un ciel bleu",
   },
   {
-    full: s5,
+    full: f5,
     small: m5,
     alt: "Gros plan sur des mains ornées de henné, une bague sertie de diamants et un ruban de satin blanc",
   },
   {
-    full: s6,
+    full: f6,
     small: m6,
     alt: "Groupe de jeunes riant, bras levés, dans des nuages de poudre colorée lors d'une fête des couleurs",
   },
   {
-    full: s7,
+    full: f7,
     small: m7,
     alt: "Passage de la flamme olympique Paris 2024 à Miramas : une grande banderole est déployée devant un public enthousiaste",
   },
   {
-    full: s8,
+    full: f8,
     small: m8,
-    alt: 'Ciel nocturne étoilé traversé par la Voie lactée',
+    alt: "Ciel nocturne étoilé traversé par la Voie lactée",
   },
 ];
+
+// Ordre aléatoire différent à chaque visite
+const shuffle = (list) => {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+};
+const slides = shuffle(allSlides);
 
 const AUTOPLAY_MS = 4000;
 
