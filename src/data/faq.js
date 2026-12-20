@@ -5,7 +5,7 @@ export const faqItems = [
     id: 1,
     question: "Combien de temps à l'avance faut-il me contacter pour un mariage ?",
     answer:
-      "Dès que votre date est fixée : les week-ends de la belle saison se réservent vite. Pour un événement ou un reportage immobilier, il suffit généralement de me contacter quelques semaines avant.",
+      "Dès que votre date est fixée : les week-ends de la belle saison se réservent vite. En gros, c’est pareil pour tous les shootings : plus vous me contactez tôt, plus je suis sûr d’être disponible.",
   },
   {
     id: 2,
