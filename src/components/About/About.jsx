@@ -30,15 +30,23 @@ const About = () => {
             </h2>
 
             <p className={styles.leadText}>
-              Moi c’est Luca Ferrigno, photographe des Bouches-du-Rhône.
+              Passionné par l’image, la technique et la création, j’ai toujours été attiré par les différentes façons de capturer et de raconter le monde qui m’entoure.
             </p>
 
             <p className={styles.bodyText}>
-              Mon terrain principal, ce sont les soirées, les DJ et les événements, y compris ceux des villes et des collectivités. Je photographie aussi les fêtes, les anniversaires, le sport, les portraits et l’immobilier. Je capte les moments sur le vif, sans vous faire poser pendant des heures.
+              Depuis mes débuts en 2021, la photographie m’a amené à découvrir des univers très différents : événements, concerts, musique, sport, rencontres et moments de vie. Autant d’expériences qui ont façonné mon regard et fait évoluer ma manière de photographier.
             </p>
 
             <p className={styles.bodyText}>
-              Je suis principalement autour de Salon-de-Provence et je me déplace partout.
+              J’aime particulièrement les images spontanées, celles qui racontent quelque chose sans avoir besoin d’être mises en scène. Un regard, une expression, une ambiance, un instant inattendu… C’est souvent dans ces détails que je trouve ce qui rend une photographie intéressante.
+            </p>
+
+            <p className={styles.bodyText}>
+              Au-delà de la photographie, je suis passionné de musique, de technologie et de tout ce qui touche à la création. Je suis naturellement curieux, toujours intéressé par de nouveaux univers, de nouvelles expériences et de nouvelles façons de voir les choses.
+            </p>
+
+            <p className={styles.bodyText}>
+              Aujourd’hui, je continue de faire évoluer mon approche avec la même envie : créer des images qui ont du sens, qui transmettent une émotion et qui racontent une histoire.
             </p>
 
             <div className={styles.valuesList}>
