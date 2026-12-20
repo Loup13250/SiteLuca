@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import styles from './FAQ.module.scss';
 import { faqItems } from '../../data/faq';
+import { SITE } from '../../data/site';
 
 const FAQ = () => {
   const [openId, setOpenId] = useState(null);
@@ -48,6 +49,16 @@ const FAQ = () => {
                 >
                   <div className={styles.answerInner}>
                     <p className={styles.answerText}>{item.answer}</p>
+                    {item.showContact && (
+                      <div className={styles.contactRow}>
+                        <a className={styles.phoneLink} href={`tel:${SITE.phoneHref}`}>
+                          {SITE.phoneDisplay}
+                        </a>
+                        <a className="btn-magazine-primary" href="#contact">
+                          Me contacter
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
