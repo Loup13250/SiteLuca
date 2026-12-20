@@ -5,6 +5,13 @@ import useSwipe from '../../hooks/useSwipe';
 
 const STEP = 12;
 
+// Croix dessinée : centrée sur tous les téléphones, contrairement au caractère ✕
+const CrossIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true" focusable="false">
+    <path d="M5 5l14 14M19 5L5 19" />
+  </svg>
+);
+
 const Library = () => {
   const [category, setCategory] = useState(null);
   const [group, setGroup] = useState(null);
@@ -93,7 +100,7 @@ const Library = () => {
           <div className={styles.bar}>
             <h3>{category.title}</h3>
             <button type="button" className={styles.action} onClick={askQuote}>Demander un devis</button>
-            <button type="button" className={styles.closeBtn} onClick={close} aria-label="Fermer">✕</button>
+            <button type="button" className={styles.closeBtn} onClick={close} aria-label="Fermer"><CrossIcon /></button>
           </div>
 
           {category.groups.length > 0 && (
@@ -135,7 +142,7 @@ const Library = () => {
               <img src={photos[index].full} alt={`${category.title}, photo ${index + 1}`} />
               <button type="button" className={styles.prev} onClick={() => move(-1)} aria-label="Photo précédente">‹</button>
               <button type="button" className={styles.next} onClick={() => move(1)} aria-label="Photo suivante">›</button>
-              <button type="button" className={styles.back} onClick={() => setIndex(null)} aria-label="Revenir aux photos">✕</button>
+              <button type="button" className={styles.back} onClick={() => setIndex(null)} aria-label="Revenir aux photos"><CrossIcon /></button>
               <p>{index + 1} / {total}</p>
             </div>
           )}

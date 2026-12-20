@@ -238,3 +238,11 @@
     background: var(--accent-gold);
   }
 }
+
+// Icône parfaitement centrée dans les ronds de fermeture
+.closeBtn,
+.viewer .back {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}

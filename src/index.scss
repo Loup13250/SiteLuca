@@ -95,6 +95,10 @@ img {
   max-width: 100%;
   height: auto;
   display: block;
+  // Pas de menu « enregistrer » à l’appui long sur téléphone
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 button {

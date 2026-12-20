@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Header from './components/Header/Header';
 import Hero from './components/Hero/Hero';
 import Library from './components/Library/Library';
@@ -10,6 +10,19 @@ import Footer from './components/Footer/Footer';
 import './index.scss';
 
 function App() {
+  // Photos : pas de clic droit ni de glisser pour les enregistrer
+  useEffect(() => {
+    const block = (e) => {
+      if (e.target.closest?.('img, #hero, #portfolio, #about')) e.preventDefault();
+    };
+    document.addEventListener('contextmenu', block);
+    document.addEventListener('dragstart', block);
+    return () => {
+      document.removeEventListener('contextmenu', block);
+      document.removeEventListener('dragstart', block);
+    };
+  }, []);
+
   return (
     <>
       <a href="#main-content" className="skip-link">
