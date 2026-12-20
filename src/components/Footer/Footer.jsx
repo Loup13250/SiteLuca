@@ -14,8 +14,7 @@ const Footer = () => {
             <span className={styles.brandTitle}>Luca Ferrigno</span>
             <span className={styles.brandSubtitle}>Photographe Professionnel</span>
             <p className={styles.brandDesc}>
-              Capturer l'émotion sincère, la complicité et la lumière naturelle pour créer 
-              un patrimoine visuel intemporel.
+              Photographe de soirées et d’événements.
             </p>
           </div>
 
@@ -23,7 +22,6 @@ const Footer = () => {
             <h4 className={styles.colHeading}>Navigation</h4>
             <ul className={styles.linkList}>
               <li><a href="#hero">Accueil</a></li>
-              <li><a href="#services">Prestations</a></li>
               <li><a href="#portfolio">Portfolio</a></li>
               <li><a href="#about">L’Artiste</a></li>
               <li><a href="#testimonials">Témoignages</a></li>
@@ -35,18 +33,18 @@ const Footer = () => {
           <div className={styles.servicesCol}>
             <h4 className={styles.colHeading}>Spécialités</h4>
             <ul className={styles.linkList}>
-              <li><a href="#services">Mariages</a></li>
-              <li><a href="#services">Séances Famille &amp; Maternité</a></li>
-              <li><a href="#services">Reportages Événementiels</a></li>
-              <li><a href="#services">Immobilier &amp; Architecture</a></li>
+              <li><a href="#portfolio">Soirées &amp; DJ</a></li>
+              <li><a href="#portfolio">Événements &amp; Collectivités</a></li>
+              <li><a href="#portfolio">Concerts &amp; Festivals</a></li>
+              <li><a href="#portfolio">Fêtes &amp; Célébrations</a></li>
+              <li><a href="#portfolio">Sport, Portraits, Immobilier</a></li>
             </ul>
           </div>
 
           <div className={styles.zoneCol}>
             <h4 className={styles.colHeading}>Zone Géographique</h4>
             <p className={styles.zoneText}>
-              Basé à Saint-Chamas (13250). Déplacements à Miramas, Istres, Salon-de-Provence, 
-              Aix-en-Provence, Marseille, Alpilles, Luberon et toute la région PACA.
+              Des Bouches-du-Rhône, surtout autour de Salon-de-Provence. Je me déplace partout.
             </p>
             <button 
               type="button" 
@@ -67,9 +65,9 @@ const Footer = () => {
             &copy; {new Date().getFullYear()} Luca Ferrigno Photographe. Tous droits réservés.
           </p>
           <div className={styles.bottomMeta}>
-            <span>SIRET & Activité déclarée</span>
+            <a href="/mentions-legales.html">Mentions légales</a>
             <span>·</span>
-            <span>Création & Direction Artistique</span>
+            <a href="/confidentialite.html">Confidentialité</a>
           </div>
         </div>
       </div>

@@ -91,10 +91,10 @@ const Services = () => {
         <div className={styles.header}>
           <span className="section-tag">Prestations</span>
           <h2 id="services-title" className="section-title">
-            Des prestations pour chaque occasion
+            Mes prestations
           </h2>
           <p className="section-subtitle">
-            Cliquez sur une prestation pour découvrir sa galerie photos dédiée (mariages, séances famille, événements et immobilier).
+            Cliquez sur une prestation pour voir les photos.
           </p>
         </div>
 
@@ -219,7 +219,7 @@ const Services = () => {
               <img
                 key={currentPhoto.id}
                 src={currentPhoto.src}
-                alt={currentPhoto.alt}
+                alt={`${activeService.title}, photo ${slideIndex + 1}`}
                 className={styles.stageImage}
                 draggable="false"
               />
@@ -239,7 +239,6 @@ const Services = () => {
             {/* Légende et CTA devis */}
             <div className={styles.modalFooter}>
               <div className={styles.captionBlock}>
-                <p className={styles.captionTitle}>{currentPhoto.title}</p>
                 <p className={styles.swipeHint} aria-hidden="true">
                   Glissez avec le doigt pour faire défiler les photos
                 </p>

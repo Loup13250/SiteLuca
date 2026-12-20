@@ -143,16 +143,14 @@ const Hero = () => {
       <div className={styles.carouselOverlay} aria-hidden="true"></div>
 
       <div className={styles.heroContent}>
-        <p className={styles.heroKicker}>Photographie documentaire &amp; portraits</p>
 
         <h1 className={styles.heroTitle}>
           Luca Ferrigno
-          <span className={styles.heroTitleAccent}>Saisir l’instant, raconter votre histoire.</span>
+          <span className={styles.heroTitleAccent}>Photographe de soirées et d’événements</span>
         </h1>
 
         <p className={styles.heroSubtitle}>
-          Mariages, séances en famille, événements et architecture. Des images lumineuses et spontanées,
-          prises sur le vif, loin des poses figées.
+          Basé dans les Bouches-du-Rhône, proche de Salon-de-Provence, je me déplace partout.
         </p>
 
         <div className={styles.buttonGroup}>
@@ -163,7 +161,7 @@ const Hero = () => {
             </svg>
           </a>
           <a href="#contact" className={styles.secondaryButton}>
-            <span>Échanger sur votre projet</span>
+            <span>Me contacter</span>
           </a>
         </div>
       </div>

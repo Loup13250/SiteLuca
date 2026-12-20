@@ -1,6 +1,5 @@
 // Images des prestations
 import sMariage from '../assets/images/services/Mariages.webp';
-import sFamille from '../assets/images/services/Famille.webp';
 import sEvenement from '../assets/images/services/Evenements.webp';
 import sImmo from '../assets/images/services/Immobilier.webp';
 
@@ -27,32 +26,11 @@ import p9 from '../assets/images/portfolio/p9.webp';
 
 export const servicesData = [
   {
-    id: 'famille',
-    title: 'Photos de famille',
-    subtitle: 'Portraits & moments de complicité',
-    description:
-      "Immortalisez vos moments précieux en famille avec des portraits authentiques, vivants et pleins d'émotions.",
-    coverImage: sFamille,
-    alt: 'Séance photo de famille, portrait authentique et émouvant',
-    photos: [
-      { id: 'f1', src: sFamille, title: 'Portrait de famille en extérieur', alt: 'Séance photo de famille en lumière naturelle' },
-      { id: 'f2', src: c6, title: 'Éclats de rire et spontanéité', alt: 'Moments joyeux et complices partagés en famille' },
-      { id: 'f3', src: p2, title: 'Sortie en bord de mer', alt: 'Instants complices lors d’une sortie à la mer' },
-      { id: 'f4', src: p4, title: 'Balade provençale', alt: 'Promenade dans un village pittoresque' },
-      { id: 'f5', src: p3, title: 'Journée d’hiver en plein air', alt: 'Souvenirs dynamiques en extérieur' },
-      { id: 'f6', src: c1, title: 'Promenade dans les ruelles', alt: 'Balade familiale dans un village historique' },
-      { id: 'f7', src: c7, title: 'Rassemblement chaleureux', alt: 'Moments partagés en famille et entre proches' },
-      { id: 'f8', src: p8, title: 'Douceur d’une fin d’après-midi', alt: 'Détente en famille au bord de l’eau' },
-      { id: 'f9', src: c5, title: 'Détails et tendresse', alt: 'Gros plan sur un geste tendre et complice' },
-      { id: 'f10', src: c8, title: 'Atmosphère crépusculaire', alt: 'Lumières poétiques de fin de journée' },
-    ],
-  },
-  {
     id: 'mariage',
     title: 'Mariages',
-    subtitle: 'Reportage complet & émotions pures',
+    subtitle: 'Des préparatifs à la soirée',
     description:
-      'Capturez chaque instant précieux de votre journée avec discrétion, élégance et sensibilité documentaire.',
+      'Je photographie votre mariage, des préparatifs à la soirée.',
     coverImage: sMariage,
     alt: 'Photographie de mariage, moments magiques et élégants',
     photos: [
@@ -73,7 +51,7 @@ export const servicesData = [
     title: 'Événements',
     subtitle: 'Concerts, festivals & soirées privées',
     description:
-      'Des reportages dynamiques et vivants pour immortaliser l’énergie de tous vos événements privés ou professionnels.',
+      'Photos de vos événements privés ou professionnels.',
     coverImage: sEvenement,
     alt: "Reportage photo d'événement, ambiance dynamique et vivante",
     photos: [
@@ -92,9 +70,9 @@ export const servicesData = [
   {
     id: 'immobilier',
     title: 'Immobilier',
-    subtitle: 'Villas d’exception & architecture',
+    subtitle: 'Maisons, gîtes et commerces',
     description:
-      'Mettez en valeur votre bien immobilier, gîte ou architecture avec des clichés haute définition soignés et lumineux.',
+      'Des photos pour mettre en valeur votre bien, à vendre ou à louer.',
     coverImage: sImmo,
     alt: 'Photographie immobilière professionnelle pour mettre en valeur un bien',
     photos: [

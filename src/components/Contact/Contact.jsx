@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { categories } from '../../data/categories';
 import emailjs from '@emailjs/browser';
 import styles from './Contact.module.scss';
 
@@ -7,7 +8,7 @@ const Contact = () => {
     name: '',
     email: '',
     phone: '',
-    serviceType: 'Mariage',
+    serviceType: categories[0].service,
     eventDate: '',
     message: ''
   });
@@ -16,6 +17,13 @@ const Contact = () => {
   const [status, setStatus] = useState({ type: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   
+  // « Demander un devis » depuis une catégorie présélectionne la prestation
+  useEffect(() => {
+    const select = (e) => setFormData((data) => ({ ...data, serviceType: e.detail }));
+    window.addEventListener('lf:service', select);
+    return () => window.removeEventListener('lf:service', select);
+  }, []);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData(prevState => ({
@@ -82,7 +90,7 @@ const Contact = () => {
           name: '',
           email: '',
           phone: '',
-          serviceType: 'Mariage',
+          serviceType: categories[0].service,
           eventDate: '',
           message: ''
         });
@@ -104,10 +112,10 @@ const Contact = () => {
     <section id="contact" className={`section ${styles.contactSection}`} aria-label="Contact et Réservation">
       <div className="container">
         <div className={styles.header}>
-          <span className="section-tag">Contact &amp; Échange</span>
-          <h2 className="section-title">Parlez-moi de votre projet</h2>
+          <span className="section-tag">Contact</span>
+          <h2 className="section-title">Contactez-moi</h2>
           <p className="section-subtitle">
-            Une date, un lieu en tête ou une simple question ? Envoyez-moi un message ou contactez-moi par WhatsApp, je vous réponds personnellement avec grand plaisir.
+            Envoyez-moi un message ou contactez-moi par WhatsApp.
           </p>
         </div>
         
@@ -116,11 +124,11 @@ const Contact = () => {
           <div className={styles.detailsCard}>
             <h3 className={styles.cardHeading}>Coordonnées Directes</h3>
             <p className={styles.cardLead}>
-              N'hésitez pas à me contacter par téléphone ou messagerie pour un premier échange spontané.
+              Par téléphone, WhatsApp ou e-mail.
             </p>
 
             <div className={styles.infoItems}>
-              <a href="tel:+33612345678" className={styles.infoItem}>
+              <a href="tel:+33781843217" className={styles.infoItem}>
                 <div className={styles.infoIcon}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -128,11 +136,11 @@ const Contact = () => {
                 </div>
                 <div>
                   <span className={styles.infoLabel}>Téléphone & WhatsApp</span>
-                  <span className={styles.infoValue}>+33 6 12 34 56 78</span>
+                  <span className={styles.infoValue}>07 81 84 32 17</span>
                 </div>
               </a>
 
-              <a href="mailto:luca.ferrigno@gmail.com" className={styles.infoItem}>
+              <a href="mailto:luca.ferrigno010@gmail.com" className={styles.infoItem}>
                 <div className={styles.infoIcon}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -141,7 +149,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <span className={styles.infoLabel}>Email</span>
-                  <span className={styles.infoValue}>luca.ferrigno@gmail.com</span>
+                  <span className={styles.infoValue}>luca.ferrigno010@gmail.com</span>
                 </div>
               </a>
 
@@ -154,7 +162,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <span className={styles.infoLabel}>Zone d'intervention</span>
-                  <span className={styles.infoValue}>142 Chem. de Canteperdrix, 13250 Saint-Chamas · PACA</span>
+                  <span className={styles.infoValue}>Bouches-du-Rhône, surtout vers Salon-de-Provence · Je me déplace partout</span>
                 </div>
               </div>
             </div>
@@ -280,11 +288,9 @@ const Contact = () => {
                     onChange={handleChange}
                     className={styles.select}
                   >
-                    <option value="Mariage">Mariage &amp; Cérémonie</option>
-                    <option value="Famille / Portrait">Séance Famille / Grossesse</option>
-                    <option value="Événementiel">Événement &amp; Soirée</option>
-                    <option value="Immobilier">Immobilier &amp; Architecture</option>
-                    <option value="Autre projet">Autre projet artistique</option>
+                    {categories.map((c) => (
+                      <option key={c.id} value={c.service}>{c.service}</option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -295,7 +301,7 @@ const Contact = () => {
                   type="text"
                   id="eventDate"
                   name="eventDate"
-                  placeholder="ex. Été 2026, Samedi 12 Septembre..."
+                  placeholder="ex. Été 2027, samedi 12 juin..."
                   value={formData.eventDate}
                   onChange={handleChange}
                   className={styles.input}
@@ -308,7 +314,7 @@ const Contact = () => {
                   id="message"
                   name="message"
                   rows="4"
-                  placeholder="Racontez-moi le lieu, vos attentes, l'ambiance désirée..."
+                  placeholder="Le lieu, la date, ce que vous souhaitez..."
                   value={formData.message}
                   onChange={handleChange}
                   required
@@ -328,6 +334,11 @@ const Contact = () => {
                   <polygon points="22 2 15 22 11 13 2 9 22 2" />
                 </svg>
               </button>
+
+              <p style={{ fontSize: '0.8rem' }}>
+                Vos informations servent uniquement à répondre à votre demande.{' '}
+                <a href="/confidentialite.html" style={{ textDecoration: 'underline' }}>Politique de confidentialité</a>
+              </p>
             </form>
           </div>
         </div>

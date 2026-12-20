@@ -202,12 +202,12 @@ const Portfolio = () => {
     <section id="portfolio" className={`section ${styles.portfolioSection}`} aria-labelledby="portfolio-title">
       <div className="container">
         <div className={styles.header}>
-          <span className={styles.sectionKicker}>Galerie &amp; Séries</span>
+          <span className={styles.sectionKicker}>Portfolio</span>
           <h2 id="portfolio-title" className="section-title">
-            Instants choisis
+            Quelques photos
           </h2>
           <p className="section-subtitle">
-            La spontanéité d’un rire, la douceur d’un contre-jour, l’énergie d’un lieu. Touchez ou cliquez sur une image pour l’ouvrir en plein écran.
+            Cliquez sur une photo pour l’agrandir.
           </p>
         </div>
 
@@ -234,10 +234,7 @@ const Portfolio = () => {
                     draggable="false"
                   />
                 </span>
-                <span className={styles.galleryOverlay}>
-                  <span className={styles.galleryTitle}>{item.title}</span>
-                </span>
-                <span className="visually-hidden">Agrandir la photo : {item.title}</span>
+                <span className="visually-hidden">Agrandir la photo</span>
               </button>
             </li>
           ))}
@@ -346,9 +343,6 @@ const Portfolio = () => {
             </button>
 
             <div className={styles.lightboxCaption} aria-live="polite">
-              <div>
-                <p className={styles.captionTitle}>{current.title}</p>
-              </div>
               <p className={styles.captionCounter}>
                 {lightboxIndex + 1} / {count}
               </p>

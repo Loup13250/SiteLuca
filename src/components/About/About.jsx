@@ -19,63 +19,57 @@ const About = () => {
                   loading="lazy"
                   decoding="async"
                 />
-                <p className={styles.imageTag}>
-                  <span className={styles.tagDot} aria-hidden="true"></span>
-                  <span>Luca Ferrigno · Photographe</span>
-                </p>
               </div>
             </div>
           </div>
 
           <div className={styles.textCol}>
-            <span className={styles.sectionKicker}>Rencontre &amp; Philosophie</span>
+            <span className={styles.sectionKicker}>À propos</span>
             <h2 id="about-title" className={styles.title}>
-              Derrière l’objectif, je cherche le vivant, pas le parfait.
+              Qui suis-je ?
             </h2>
 
             <p className={styles.leadText}>
-              Plutôt que des poses figées et des sourires forcés, ce qui me touche en photo, ce sont les gestes imprévus : 
-              un regard complice avant la cérémonie, un éclat de rire qui échappe, la lumière dorée d’une fin de journée.
+              Moi c’est Luca Ferrigno, photographe des Bouches-du-Rhône.
             </p>
 
             <p className={styles.bodyText}>
-              Mon approche est celle du reportage : être là avec discrétion et bienveillance pour vous laisser vivre pleinement votre moment, 
-              tout en captant chaque émotion pour créer des images intemporelles que vous aurez plaisir à redécouvrir dans vingt ans.
+              Mon terrain principal, ce sont les soirées, les DJ et les événements, y compris ceux des villes et des collectivités. Je photographie aussi les fêtes, les anniversaires, le sport, les portraits et l’immobilier. Je capte les moments sur le vif, sans vous faire poser pendant des heures.
             </p>
 
             <p className={styles.bodyText}>
-              Installé à Saint-Chamas, je me déplace à Miramas, Istres, Salon et dans toute la région PACA au rythme de vos projets.
+              Je suis principalement autour de Salon-de-Provence et je me déplace partout.
             </p>
 
             <div className={styles.valuesList}>
               <div className={styles.valueItem}>
                 <span className={styles.valueIcon} aria-hidden="true">✦</span>
                 <div className={styles.valueText}>
-                  <span className={styles.valueTitle}>Lumière naturelle &amp; spontanéité</span>
-                  <p>Pas d’artifice lourd : des images sincères et vivantes qui vous ressemblent.</p>
+                  <span className={styles.valueTitle}>Lumière naturelle</span>
+                  <p>Des photos naturelles, sans effets exagérés.</p>
                 </div>
               </div>
 
               <div className={styles.valueItem}>
                 <span className={styles.valueIcon} aria-hidden="true">✦</span>
                 <div className={styles.valueText}>
-                  <span className={styles.valueTitle}>Discrétion &amp; écoute le jour J</span>
-                  <p>Présent à chaque instant clé sans jamais m’imposer pour que vous soyez libres.</p>
+                  <span className={styles.valueTitle}>Discrétion</span>
+                  <p>Je suis présent aux moments importants sans vous gêner.</p>
                 </div>
               </div>
 
               <div className={styles.valueItem}>
                 <span className={styles.valueIcon} aria-hidden="true">✦</span>
                 <div className={styles.valueText}>
-                  <span className={styles.valueTitle}>Traitement soigné &amp; intemporel</span>
-                  <p>Chaque photo est développée et retouchée individuellement en haute définition.</p>
+                  <span className={styles.valueTitle}>Retouche</span>
+                  <p>Chaque photo est retouchée une par une, en haute définition.</p>
                 </div>
               </div>
             </div>
 
             <div className={styles.actionWrap}>
               <a href="#contact" className="btn-magazine-primary">
-                <span>Échanger sur votre projet</span>
+                <span>Me contacter</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>

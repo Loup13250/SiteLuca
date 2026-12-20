@@ -4,7 +4,6 @@ import { SITE } from '../../data/site';
 
 const links = [
   { href: '#hero', label: 'Accueil' },
-  { href: '#services', label: 'Prestations' },
   { href: '#portfolio', label: 'Portfolio' },
   { href: '#about', label: "L'artiste" },
   { href: '#testimonials', label: 'Témoignages' },
