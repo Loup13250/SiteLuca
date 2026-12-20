@@ -63,7 +63,7 @@ const slides = [
   },
 ];
 
-const AUTOPLAY_MS = 6000;
+const AUTOPLAY_MS = 4000;
 
 const Hero = () => {
   const total = slides.length;
