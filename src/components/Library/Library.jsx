@@ -27,6 +27,18 @@ const Library = () => {
     };
   }, [category]);
 
+  // Photo ouverte : pas de zoom (pincement ou Ctrl + molette)
+  const viewing = index !== null;
+  useEffect(() => {
+    if (!viewing) return undefined;
+    const block = (e) => {
+      if (e.type === 'gesturestart' || e.ctrlKey || e.touches?.length > 1) e.preventDefault();
+    };
+    const events = ['wheel', 'touchmove', 'gesturestart'];
+    events.forEach((name) => document.addEventListener(name, block, { passive: false }));
+    return () => events.forEach((name) => document.removeEventListener(name, block));
+  }, [viewing]);
+
   const open = (c) => {
     setCategory(c);
     setGroup(null);
