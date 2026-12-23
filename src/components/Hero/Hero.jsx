@@ -40,94 +40,113 @@ import m7 from '../../assets/images/carousel/7-sm.webp';
 import m8 from '../../assets/images/carousel/8-sm.webp';
 
 // Textes alternatifs décrivant réellement chaque photo (accessibilité + SEO image).
+// pos : cadrage horizontal sur téléphone (début → fin). Deux valeurs différentes = lent balayage.
 const allSlides = [
   {
     full: fn7,
+    pos: [21, 76],
     small: mn7,
     alt: "Deux femmes déguisées en rennes de Noël, bois et chapeaux hauts-de-forme, devant des guirlandes lumineuses dorées",
   },
   {
     full: fn8,
+    pos: [25, 82],
     small: mn8,
     alt: "Villa contemporaine avec grande piscine à débordement et terrasse en pierre, sous un ciel bleu",
   },
   {
     full: fn9,
+    pos: [47, 47],
     small: mn9,
     alt: "Jeune femme aux bras levés, écharpe « Birthday Girl », entourée d'invités et de fontaines d'étincelles lors d'un anniversaire",
   },
   {
     full: fn10,
+    pos: [50, 50],
     small: mn10,
     alt: "DJ en casquette aux platines, entouré de fêtards qui éclairent avec leurs téléphones, devant une enseigne néon rouge",
   },
   {
     full: fn11,
+    pos: [46, 46],
     small: mn11,
     alt: "DJ en chapeau et lunettes de soleil derrière ses platines, en plein air dans la neige",
   },
   {
     full: fn12,
+    pos: [25, 75],
     small: mn12,
     alt: "Foule de jeunes les bras levés dans des jets de mousse, de nuit, devant la scène",
   },
   {
     full: fn13,
+    pos: [9, 73],
     small: mn13,
     alt: "Deux guitaristes sur scène dans la fumée et les lumières rouges d'un concert",
   },
   {
     full: fn14,
+    pos: [17, 60],
     small: mn14,
     alt: "Cérémonie de mariage en extérieur : le marié sourit pendant que la mariée tient le coussin des alliances",
   },
   {
     full: fn15,
+    pos: [9, 82],
     small: mn15,
     alt: "Cérémonie de mariage à la mairie : les mariés de dos face à la maire qui lit l'acte, en écharpe tricolore",
   },
   {
     full: fn16,
+    pos: [50, 50],
     small: mn16,
     alt: "Cérémonie au bord de l'eau : un homme en costume turquoise au micro et une femme en robe violette sous une arche fleurie, devant les invités",
   },
   {
     full: fn17,
+    pos: [40, 40],
     small: mn17,
     alt: "Portrait d'un bébé aux yeux bleus et aux cheveux bouclés, avec une tétine et un nœud papillon bleu",
   },
   {
     full: fn18,
+    pos: [22, 22],
     small: mn18,
     alt: "Cavalier en costume bleu sur un cheval blanc au galop, lance à la main, devant un public à l'ombre des platanes",
   },
   {
     full: f2,
+    pos: [44, 44],
     small: m2,
     alt: "Concert en plein air : un violoniste et une accordéoniste sous une ombrelle rouge, entourés de fleurs lumineuses rouges, devant deux spectateurs assis dans l'herbe",
   },
   {
     full: f4,
+    pos: [24, 76],
     small: m4,
     alt: "Villa contemporaine avec piscine et jardin planté d'oliviers sous un ciel bleu",
   },
   {
     full: f5,
+    pos: [46, 46],
     small: m5,
     alt: "Gros plan sur des mains ornées de henné, une bague sertie de diamants et un ruban de satin blanc",
   },
   {
     full: f6,
+    pos: [14, 86],
     small: m6,
     alt: "Groupe de jeunes riant, bras levés, dans des nuages de poudre colorée lors d'une fête des couleurs",
   },
   {
     full: f7,
+    pos: [21, 67],
     small: m7,
     alt: "Passage de la flamme olympique Paris 2024 à Miramas : une grande banderole est déployée devant un public enthousiaste",
   },
   {
     full: f8,
+    pos: [55, 55],
     small: m8,
     alt: "Ciel nocturne étoilé traversé par la Voie lactée",
   },
@@ -225,6 +244,7 @@ const Hero = () => {
                   fetchPriority={index === 0 ? 'high' : 'auto'}
                   loading={index === 0 ? 'eager' : 'lazy'}
                   draggable="false"
+                  style={{ '--pos-from': `${slide.pos[0]}%`, '--pos-to': `${slide.pos[1]}%` }}
                 />
               )}
             </div>

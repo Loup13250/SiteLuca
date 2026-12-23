@@ -67,6 +67,30 @@
   }
 }
 
+// Écrans verticaux (téléphone) : les photos paysage sont rognées, on cadre sur le sujet de chacune.
+@media (max-aspect-ratio: 3/4) {
+  .slideImage {
+    object-position: var(--pos-from, 50%) center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .carouselSlide.active .slideImage,
+    .carouselSlide.leaving .slideImage {
+      animation: kenBurns 9s ease-out forwards, pan 5.2s ease-in-out forwards;
+    }
+  }
+}
+
+@keyframes pan {
+  0%,
+  12% {
+    object-position: var(--pos-from, 50%) center;
+  }
+  100% {
+    object-position: var(--pos-to, 50%) center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .carouselSlide {
     transition: none;
