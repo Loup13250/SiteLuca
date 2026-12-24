@@ -24,16 +24,20 @@ export function presignUrl({ method, host, path, query = {}, key, secret, region
 }
 
 // R2_ENDPOINT ne sert qu'aux essais sur ordinateur (faux stockage).
+const env = (name) => (process.env[name] || '').trim().replace(/^["']+|["']+$/g, '');
 function target() {
-  const { R2_ENDPOINT, R2_ACCOUNT_ID, R2_BUCKET } = process.env;
-  const origin = R2_ENDPOINT || `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`;
-  return { origin, host: new URL(origin).host, bucket: R2_BUCKET };
+  const endpoint = env('R2_ENDPOINT');
+  // L'identifiant fait 32 caractères ; on le retrouve même si l'adresse entière a été collée.
+  const account = env('R2_ACCOUNT_ID').match(/[a-f0-9]{32}/i)?.[0];
+  if (!endpoint && !account) throw new Error('Stockage : R2_ACCOUNT_ID incorrect (32 caractères attendus).');
+  const origin = endpoint || `https://${account.toLowerCase()}.r2.cloudflarestorage.com`;
+  return { origin, host: new URL(origin).host, bucket: env('R2_BUCKET') };
 }
 
 export function sign(method, objectKey, { expires, query } = {}) {
   const t = target();
   const path = `/${t.bucket}${objectKey ? `/${objectKey.split('/').map(enc).join('/')}` : ''}`;
-  return t.origin + presignUrl({ method, host: t.host, path, query, expires, key: process.env.R2_ACCESS_KEY_ID, secret: process.env.R2_SECRET_ACCESS_KEY });
+  return t.origin + presignUrl({ method, host: t.host, path, query, expires, key: env('R2_ACCESS_KEY_ID'), secret: env('R2_SECRET_ACCESS_KEY') });
 }
 
 export async function getJson(key) {
@@ -56,7 +60,8 @@ export async function list(prefix) {
   do {
     const query = { 'list-type': '2', prefix, ...(token && { 'continuation-token': token }) };
     const r = await fetch(sign('GET', '', { query }));
-    if (!r.ok) throw new Error(`Stockage : erreur ${r.status}`);
+    // Nom du refus donné par le stockage (ex. AccessDenied) : ne contient aucun secret.
+    if (!r.ok) throw new Error(`Stockage : erreur ${r.status} ${(await r.text()).match(/<Code>(\w+)<\/Code>/)?.[1] || ''}`.trim());
     const xml = await r.text();
     const unescape = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
     keys.push(...[...xml.matchAll(/<Key>(.*?)<\/Key>/g)].map((m) => unescape(m[1])));

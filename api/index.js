@@ -186,7 +186,7 @@ export default async function handler(req, res) {
   } catch (e) {
     console.error(e);
     // Code renvoyé par le stockage (aucun secret) pour savoir quoi corriger.
-    const detail = e.message.startsWith('Stockage') ? e.message : e.cause ? 'Stockage injoignable : vérifiez R2_ACCOUNT_ID.' : 'Une erreur est survenue.';
+    const detail = e.message.startsWith('Stockage') ? e.message : e.cause ? 'Stockage injoignable : vérifiez R2_ACCOUNT_ID.' : `Une erreur est survenue (${e.code || e.name}).`;
     return send(res, 500, { error: detail });
   }
 }
