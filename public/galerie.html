@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e0e10">
+<title>Votre galerie privée | Luca Ferrigno</title>
+<script>
+function theme() {
+  const h = new Date().getHours(), day = h >= 7 && h < 20;
+  document.documentElement.dataset.theme = day ? 'jour' : 'nuit';
+  document.querySelector('meta[name=theme-color]').content = day ? '#fafaf8' : '#0e0e10';
+}
+theme();
+setInterval(theme, 60000);
+</script>
+<style>
+@font-face { font-family: LFSerif; src: url(/font/serif.woff2); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: LFSans; src: url(/font/sans.woff2); font-weight: 200 800; font-display: swap; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+:root { --ink: #0e0e10; --panel: #17171a; --line: rgba(255,255,255,.12); --muted: #a5a2a0; --gold: #dcb88f; --ease: cubic-bezier(.16,1,.3,1); }
+html { scroll-behavior: smooth; background: var(--ink); }
+body { font-family: LFSans, system-ui, sans-serif; background: var(--ink); color: #f6f4f1; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+img { -webkit-touch-callout: none; user-select: none; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 26px; border-radius: 99px; font-size: .88rem; font-weight: 600; transition: transform .3s var(--ease), background .3s; }
+.btn:active { transform: scale(.97); }
+.solid { background: #fff; color: var(--ink); }
+.glass { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.brand { font-size: .68rem; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+h1 { font-family: LFSerif, Georgia, serif; font-weight: 500; line-height: 1.05; }
+
+#login { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: radial-gradient(120% 80% at 50% 0%, #2a231d 0%, var(--ink) 70%); }
+#login > div { width: 100%; max-width: 380px; text-align: center; animation: rise .8s var(--ease) both; }
+#login h1 { font-size: 2.5rem; margin: 16px 0 34px; }
+#pw { width: 100%; font: inherit; font-size: 1rem; color: #fff; text-align: center; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 99px; height: 54px; padding: 0 20px; margin-bottom: 12px; }
+#pw:focus { border-color: var(--gold); outline: none; }
+#login .btn { width: 100%; }
+.error { color: #ff9d92; font-size: .88rem; margin-top: 16px; }
+
+.cover { position: relative; height: 82dvh; min-height: 480px; display: flex; align-items: flex-end; justify-content: center; text-align: center; overflow: hidden; }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: zoom 14s ease-out both; }
+.cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--ink) 2%, rgba(14,14,16,.55) 38%, rgba(14,14,16,.1) 70%); }
+.cover div { position: relative; z-index: 1; padding: 0 22px 36px; width: 100%; max-width: 760px; animation: rise 1s .15s var(--ease) both; }
+.cover h1 { font-size: clamp(2.6rem, 9vw, 5rem); margin: 12px 0 10px; }
+.meta { color: #d5d2cf; font-size: .86rem; }
+.message { font-family: LFSerif, serif; font-size: 1.25rem; font-style: italic; margin: 0 auto 12px; max-width: 520px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 24px; }
+
+.top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: rgba(14,14,16,.78); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+.top strong { font-family: LFSerif, serif; font-weight: 500; font-size: 1.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top .btn { min-height: 40px; padding: 0 18px; font-size: .8rem; flex: none; }
+
+#grid { --h: 320px; display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; max-width: 1600px; margin: auto; }
+#grid::after { content: ''; flex-grow: 1000000; }
+.tile { position: relative; overflow: hidden; border-radius: 10px; background: var(--panel); flex-grow: var(--r); flex-basis: calc(var(--r) * var(--h)); aspect-ratio: var(--r); opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.tile.in { opacity: 1; transform: none; }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease); }
+@media (hover: hover) { .tile:hover img { transform: scale(1.04); } .btn.solid:hover { background: var(--gold); } }
+.done { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; pointer-events: none; }
+.done svg { width: 13px; height: 13px; stroke-width: 3; }
+footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 40px 24px calc(40px + env(safe-area-inset-bottom)); }
+footer .brand { margin-bottom: 8px; }
+@media (max-width: 600px) { #grid { --h: 190px; gap: 5px; padding: 5px; } .tile { border-radius: 7px; } .actions .btn { width: 100%; } }
+
+dialog { border: 0; padding: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: #070708; color: inherit; }
+dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: fade .25s ease both; }
+.boxTop, .boxBottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; }
+.boxTop { padding-top: calc(12px + env(safe-area-inset-top)); }
+.boxBottom { justify-content: center; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+.round { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); flex: none; }
+#num { font-size: .8rem; color: var(--muted); letter-spacing: .1em; }
+.stage { display: flex; align-items: center; justify-content: center; min-height: 0; touch-action: pan-y pinch-zoom; }
+#view { max-width: 100%; max-height: 100%; object-fit: contain; animation: fade .35s ease; }
+#one { min-width: 190px; }
+
+#sheet { position: fixed; inset: 0; z-index: 9; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.65); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+#sheet > div { width: 100%; max-width: 440px; text-align: center; background: var(--panel); border: 1px solid var(--line); border-radius: 24px 24px 0 0; padding: 30px 22px calc(22px + env(safe-area-inset-bottom)); animation: rise .45s var(--ease) both; }
+#sheetText { font-family: LFSerif, serif; font-size: 1.45rem; line-height: 1.3; margin-bottom: 18px; }
+#sheetActions { display: grid; gap: 10px; }
+@media (min-width: 600px) { #sheet { align-items: center; } #sheet > div { border-radius: 24px; } }
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes zoom { from { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Thème de jour. La photo en plein écran reste sur fond noir. */
+[data-theme=jour] { --ink: #151618; --panel: #fff; --line: #e6e2d9; --muted: #626771; --gold: #85603a; background: #fafaf8; }
+[data-theme=jour] body { background: #fafaf8; color: #151618; }
+[data-theme=jour] #login { background: radial-gradient(120% 80% at 50% 0%, #f1e6da 0%, #fafaf8 70%); }
+[data-theme=jour] #pw { background: #fff; color: #151618; }
+[data-theme=jour] .error { color: #a3261c; }
+[data-theme=jour] #login .solid, [data-theme=jour] .top .solid, [data-theme=jour] #sheet .solid { background: #151618; color: #fff; }
+[data-theme=jour] .cover { color: #fff; }
+[data-theme=jour] .cover .brand { color: #dcb88f; }
+[data-theme=jour] .cover::after { background: linear-gradient(to top, rgba(0,0,0,.7) 0%, rgba(0,0,0,.4) 42%, rgba(0,0,0,0) 72%); }
+[data-theme=jour] .top { background: rgba(250,250,248,.85); }
+[data-theme=jour] .tile { background: #ece9e3; }
+[data-theme=jour] #sheet .glass { background: #f5f4f0; border-color: #e6e2d9; color: #151618; }
+[data-theme=jour] dialog { color: #f6f4f1; }
+[data-theme=jour] dialog .boxBottom .solid { background: #fff; color: #151618; }
+[data-theme=jour] dialog #sheet { color: #151618; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+</svg>
+
+<form id="login" hidden>
+  <div>
+    <p class="brand">Luca Ferrigno · Photographe</p>
+    <h1 id="loginName">Galerie privée</h1>
+    <input id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+    <button class="btn solid" id="enter">Voir mes photos</button>
+    <p class="error" id="loginError" role="alert"></p>
+  </div>
+</form>
+
+<main id="gallery" hidden>
+  <section class="cover">
+    <img id="cover" alt="">
+    <div>
+      <p class="brand">Luca Ferrigno · Photographe</p>
+      <h1 id="title"></h1>
+      <p class="message" id="message" hidden></p>
+      <p class="meta" id="info"></p>
+      <div class="actions">
+        <button class="btn solid all"><svg><use href="#i-down"/></svg>Tout enregistrer</button>
+        <a class="btn glass" href="#photos" style="color:inherit;text-decoration:none">Voir les photos</a>
+      </div>
+    </div>
+  </section>
+  <div class="top" id="photos">
+    <strong id="topTitle"></strong>
+    <button class="btn solid all"><svg><use href="#i-down"/></svg>Tout enregistrer</button>
+  </div>
+  <div id="grid"></div>
+  <footer>
+    <p class="brand">Luca Ferrigno</p>
+    <p id="until"></p>
+  </footer>
+</main>
+
+<dialog id="box" aria-label="Photo">
+  <div class="boxTop">
+    <button class="round" id="close" aria-label="Fermer"><svg><use href="#i-close"/></svg></button>
+    <span id="num"></span>
+    <span style="width:46px"></span>
+  </div>
+  <div class="stage" id="stage"><img id="view" alt=""></div>
+  <div class="boxBottom">
+    <button class="round" id="prev" aria-label="Photo précédente"><svg><use href="#i-left"/></svg></button>
+    <button class="btn solid" id="one"><svg><use href="#i-down"/></svg><span id="oneText">Télécharger</span></button>
+    <button class="round" id="next" aria-label="Photo suivante"><svg><use href="#i-right"/></svg></button>
+  </div>
+</dialog>
+
+<div id="sheet" hidden><div><p id="sheetText" aria-live="polite"></p><div id="sheetActions"></div></div></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const id = location.pathname.split('/')[2];
+const savedKey = `enregistrees_${id}`;
+const saved = new Set(JSON.parse(localStorage.getItem(savedKey) || '[]'));
+let photos = [], current = 0;
+
+// Sur téléphone, le menu de partage permet d'enregistrer directement dans Photos (nécessite https).
+const canShare = matchMedia('(pointer: coarse)').matches && !!navigator.canShare
+  && navigator.canShare({ files: [new File([''], 'a.jpg', { type: 'image/jpeg' })] });
+
+const mo = (n) => n > 1e9 ? `${(n / 1e9).toFixed(1)} Go` : `${(n / 1e6).toFixed(0)} Mo`;
+const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+
+const reveal = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+}), { rootMargin: '80px' });
+
+async function load() {
+  const r = await fetch(`/api/g/${id}`);
+  const data = await r.json();
+  if (!r.ok) {
+    $('login').hidden = false;
+    if (data.name) $('loginName').textContent = data.name;
+    else { $('loginError').textContent = data.error; $('pw').hidden = true; $('enter').hidden = true; }
+    return;
+  }
+  photos = data.photos;
+  $('login').hidden = true;
+  $('gallery').hidden = false;
+  $('title').textContent = $('topTitle').textContent = data.name;
+  const total = photos.reduce((s, p) => s + p.size, 0);
+  const until = new Date(data.expires).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  $('info').textContent = `${mo(total)} · pleine qualité`;
+  $('until').textContent = `Vos photos sont disponibles jusqu'au ${until}. Pour les gros envois, préférez le wifi.`;
+
+  // Couverture : une photo au format paysage sur grand écran, portrait sur téléphone.
+  const wide = innerWidth > innerHeight;
+  if (data.coverUrl) $('cover').src = data.coverUrl;
+  $('cover').style.objectPosition = `${data.focusX ?? 50}% ${data.focusY ?? 50}%`;
+  $('message').textContent = data.message || '';
+  $('message').hidden = !data.message;
+
+  $('grid').replaceChildren(...photos.map((p, i) => {
+    const tile = el('button', { className: 'tile', type: 'button', ariaLabel: `Ouvrir la photo ${i + 1}`, onclick: () => open(i) });
+    tile.dataset.n = p.n;
+    tile.style.setProperty('--r', (p.w && p.h ? p.w / p.h : 1).toFixed(4));
+    tile.append(el('img', { src: p.thumb, alt: '', loading: 'lazy', draggable: false }));
+    reveal.observe(tile);
+    return tile;
+  }));
+  refresh();
+}
+
+function refresh() {
+  for (const tile of $('grid').children) {
+    if (saved.has(tile.dataset.n) && !tile.querySelector('.done')) {
+      const done = el('span', { className: 'done', title: 'Déjà enregistrée' });
+      done.innerHTML = '<svg><use href="#i-check"/></svg>';
+      tile.append(done);
+    }
+  }
+  if ($('box').open) $('oneText').textContent = saved.has(photos[current].n) ? 'Télécharger à nouveau' : 'Télécharger';
+}
+
+function open(i) {
+  current = (i + photos.length) % photos.length;
+  $('view').src = photos[current].preview;
+  $('view').alt = `Photo ${current + 1}`;
+  $('num').textContent = '';
+  if (!$('box').open) { $('box').showModal(); document.body.style.overflow = 'hidden'; }
+  refresh();
+}
+function markSaved(list) {
+  list.forEach((p) => saved.add(p.n));
+  localStorage.setItem(savedKey, JSON.stringify([...saved]));
+  refresh();
+}
+function download(href) { const a = el('a', { href, download: '' }); document.body.append(a); a.click(); a.remove(); }
+
+// Découpe en paquets : nombre maximum de photos et poids maximum.
+function packets(list, maxCount, maxSize) {
+  const out = [[]];
+  let size = 0;
+  for (const p of list) {
+    const last = out[out.length - 1];
+    if (last.length && (last.length >= maxCount || size + p.size > maxSize)) { out.push([p]); size = p.size; }
+    else { last.push(p); size += p.size; }
+  }
+  return out;
+}
+
+function sheet(text, ...actions) {
+  // dans la fenêtre d'aperçu si elle est ouverte, sinon la fiche resterait cachée derrière
+  ($('box').open ? $('box') : document.body).append($('sheet'));
+  $('sheetText').textContent = text;
+  $('sheetActions').replaceChildren(...actions);
+  $('sheet').hidden = false;
+}
+const hideSheet = () => { $('sheet').hidden = true; };
+const btn = (label, onclick, style = 'solid') => el('button', { type: 'button', textContent: label, onclick, className: `btn ${style}` });
+const closeBtn = () => btn('Fermer', hideSheet, 'glass');
+
+async function fetchFiles(list) {
+  const files = [];
+  for (const p of list) {
+    const r = await fetch(p.file);
+    if (!r.ok) throw new Error();
+    const blob = await r.blob();
+    files.push(new File([blob], p.name, { type: blob.type }));
+    if (list.length > 1) {
+      if ($('sheet').hidden) return null; // annulé par le client
+      $('sheetText').textContent = `Préparation… ${Math.round(files.length / list.length * 100)} %`;
+    }
+  }
+  return files;
+}
+
+async function sharePackets(list, index = 0) {
+  const parts = packets(list, 20, 250e6);
+  const part = parts[index];
+  const single = list.length === 1;
+  const label = parts.length > 1 ? ` · paquet ${index + 1} sur ${parts.length}` : '';
+  sheet('Préparation…', closeBtn());
+  let files;
+  try { files = await fetchFiles(part); } catch {
+    return sheet('La préparation a échoué. Vérifiez votre connexion.', btn('Réessayer', () => sharePackets(list, index)), closeBtn());
+  }
+  if (!files || $('sheet').hidden) return;
+  const share = async () => {
+    try { await navigator.share({ files }); } catch (e) {
+      if (e.name === 'NotAllowedError') ready(); // le téléphone demande une nouvelle touche
+      return;
+    }
+    markSaved(part);
+    if (index + 1 < parts.length) sharePackets(list, index + 1);
+    else hideSheet();
+  };
+  const ready = () => sheet(
+    single ? 'Votre photo est prête' : `Vos photos sont prêtes${label}`,
+    btn('Enregistrer dans mes photos', share), closeBtn());
+  // Une seule photo : on ouvre directement le menu du téléphone.
+  if (single) { hideSheet(); share(); } else ready();
+}
+
+// Table du code de contrôle des fichiers zip.
+const crcTable = Uint32Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 255] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+// Zip sans compression, fabriqué par le navigateur : les photos sont copiées octet pour octet.
+async function makeZip(files) {
+  const body = [], central = [], text = new TextEncoder(), used = new Set();
+  let offset = 0;
+  const record = (size, fields) => {
+    const view = new DataView(new ArrayBuffer(size));
+    for (const [at, value, bytes] of fields) bytes === 4 ? view.setUint32(at, value, true) : view.setUint16(at, value, true);
+    return view.buffer;
+  };
+  for (const [i, f] of files.entries()) {
+    let label = f.name;
+    if (used.has(label.toLowerCase())) label = `${i + 1}-${label}`;
+    used.add(label.toLowerCase());
+    const name = text.encode(label), crc = crc32(new Uint8Array(await f.arrayBuffer()));
+    body.push(record(30, [[0, 0x04034b50, 4], [4, 20], [6, 0x800], [12, 0x21], [14, crc, 4], [18, f.size, 4], [22, f.size, 4], [26, name.length]]), name, f);
+    central.push(record(46, [[0, 0x02014b50, 4], [4, 20], [6, 20], [8, 0x800], [14, 0x21], [16, crc, 4], [20, f.size, 4], [24, f.size, 4], [28, name.length], [42, offset, 4]]), name);
+    offset += 30 + name.length + f.size;
+  }
+  const size = central.reduce((s, part) => s + part.byteLength, 0);
+  const end = record(22, [[0, 0x06054b50, 4], [8, files.length], [10, files.length], [12, size, 4], [16, offset, 4]]);
+  return new Blob([...body, ...central, end], { type: 'application/zip' });
+}
+
+async function zipPart(part, label) {
+  sheet('Préparation…', closeBtn());
+  try {
+    const files = await fetchFiles(part);
+    if (!files || $('sheet').hidden) return false;
+    const url = URL.createObjectURL(await makeZip(files));
+    const a = el('a', { href: url, download: `${label}.zip` });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    markSaved(part);
+    return true;
+  } catch {
+    sheet('La préparation a échoué. Vérifiez votre connexion.', btn('Réessayer', () => zipPart(part, label)), closeBtn());
+    return false;
+  }
+}
+
+function save(list) {
+  if (canShare) return sharePackets(list);
+  if (list.length === 1) { download(list[0].file); return markSaved(list); }
+  const parts = packets(list, 500, 700e6);
+  const name = $('title').textContent.replace(/[<>:"/\\|?*]/g, '_');
+  if (parts.length === 1) return zipPart(parts[0], name).then((ok) => { if (ok) hideSheet(); });
+  const menu = () => sheet('Gros envoi : téléchargez chaque partie', ...parts.map((part, i) => btn(`Partie ${i + 1} sur ${parts.length}`, async () => {
+    if (await zipPart(part, `${name} - partie ${i + 1}`)) menu();
+  })), closeBtn());
+  menu();
+}
+
+$('login').onsubmit = async (e) => {
+  e.preventDefault();
+  const r = await fetch(`/api/g/${id}/login`, { method: 'POST', body: JSON.stringify({ password: $('pw').value }) });
+  if (r.ok) return load();
+  $('loginError').textContent = (await r.json()).error;
+};
+document.querySelectorAll('.all').forEach((b) => { b.onclick = () => save(photos); });
+$('prev').onclick = () => open(current - 1);
+$('next').onclick = () => open(current + 1);
+$('one').onclick = () => save([photos[current]]);
+$('close').onclick = () => $('box').close();
+$('box').onclose = () => { document.body.style.overflow = ''; hideSheet(); };
+$('box').onkeydown = (e) => { if (e.key === 'ArrowLeft') open(current - 1); if (e.key === 'ArrowRight') open(current + 1); };
+
+// Balayage du doigt pour passer d'une photo à l'autre.
+let start = null;
+$('stage').addEventListener('touchstart', (e) => { start = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+$('stage').addEventListener('touchend', (e) => {
+  const dx = start === null ? 0 : e.changedTouches[0].clientX - start;
+  if (Math.abs(dx) > 50) open(current + (dx < 0 ? 1 : -1));
+  start = null;
+}, { passive: true });
+
+document.addEventListener('contextmenu', (e) => { if (e.target.closest('img, .tile')) e.preventDefault(); });
+load();
+</script>
+</body>
+</html>
