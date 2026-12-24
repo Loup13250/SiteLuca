@@ -91,6 +91,7 @@ async function admin(req, res, parts) {
   if (!id && req.method === 'POST') {
     const b = await body(req);
     if (!b.name?.trim() || !b.password || b.password.length < 4) return send(res, 400, { error: 'Nom et mot de passe (4 caractères minimum)' });
+    if (await byPassword(await all(), b.password)) return send(res, 400, { error: TAKEN });
     const g = { id: crypto.randomBytes(8).toString('hex'), name: b.name.trim().slice(0, 80), expires: days(b.days), photos: [] };
     newPassword(g, b.password);
     await save(g);
@@ -109,6 +110,7 @@ async function admin(req, res, parts) {
     if (typeof b.message === 'string') g.message = b.message.trim().slice(0, 300);
     if (b.password) {
       if (b.password.length < 4) return send(res, 400, { error: 'Mot de passe : 4 caractères minimum' });
+      if (await byPassword(await all(), b.password, g.id)) return send(res, 400, { error: TAKEN });
       newPassword(g, b.password);
     }
     if (b.cover === '') delete g.cover;
@@ -148,6 +150,23 @@ async function admin(req, res, parts) {
   return send(res, 404, { error: 'introuvable' });
 }
 
+// Entrée depuis le bouton du site : le mot de passe désigne la galerie.
+async function byPassword(galleries, password, exceptId) {
+  return galleries.find((g) => g.id !== exceptId && same(hashPw(password, g.salt), g.hash));
+}
+async function espace(req, res) {
+  if (req.method !== 'POST') return send(res, 405, { error: 'refusé' });
+  // Freinage par visiteur, pour qu'une personne ne bloque pas les autres.
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const key = `essais/espace-${token(`ip|${ip}`).slice(0, 16)}.json`;
+  if (await throttled(key)) return send(res, 429, { error: 'Trop d’essais. Réessayez dans un quart d’heure.' });
+  const { password = '' } = await body(req);
+  const g = await byPassword(await all(), String(password));
+  if (!g) { await failed(key); return send(res, 401, { error: 'Aucune galerie avec ce mot de passe.' }); }
+  return send(res, 200, { id: g.id }, setCookie(req, `g_${g.id}`, token(`${g.id}|${g.hash}`)));
+}
+const TAKEN = 'Ce mot de passe sert déjà à une autre galerie. Choisissez-en un différent.';
+
 async function client(req, res, [id, action]) {
   const g = await load(id || '');
   if (!g) return send(res, 404, { error: 'Cette galerie n’existe plus.' });
@@ -182,6 +201,7 @@ export default async function handler(req, res) {
     const [area, ...parts] = (new URL(req.url, 'http://x').searchParams.get('path') || '').split('/');
     if (area === 'admin') return await admin(req, res, parts);
     if (area === 'g') return await client(req, res, parts);
+    if (area === 'espace') return await espace(req, res);
     if (area === 'menage') return send(res, 200, { galeries: (await all()).length }); // supprime les galeries expirées
     return send(res, 404, { error: 'introuvable' });
   } catch (e) {

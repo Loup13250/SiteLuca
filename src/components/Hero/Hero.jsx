@@ -275,6 +275,9 @@ const Hero = () => {
           <a href="#contact" className={styles.secondaryButton}>
             <span>Me contacter</span>
           </a>
+          <a href="/espace" className={styles.secondaryButton}>
+            <span>Accéder à ma galerie privée</span>
+          </a>
         </div>
       </div>
 

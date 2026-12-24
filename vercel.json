@@ -16,6 +16,10 @@
       "destination": "/admin.html"
     },
     {
+      "source": "/espace",
+      "destination": "/espace.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
@@ -54,7 +58,7 @@
       ]
     },
     {
-      "source": "/(admin|admin.html|galerie.html|g/.*)",
+      "source": "/(admin|admin.html|espace|espace.html|galerie.html|g/.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

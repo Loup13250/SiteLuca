@@ -188,8 +188,14 @@
 
   @media (min-width: 576px) {
     flex-direction: row;
+    flex-wrap: wrap;
     width: auto;
     max-width: none;
+
+    // Trois boutons : ils passent à la ligne plutôt que de s'écraser.
+    > a {
+      white-space: nowrap;
+    }
   }
 }
 
