@@ -173,7 +173,7 @@ async function client(req, res, [id, action]) {
 
 export default async function handler(req, res) {
   try {
-    if (!process.env.ADMIN_PASSWORD || !process.env.R2_ACCESS_KEY_ID || !process.env.R2_SECRET_ACCESS_KEY || !process.env.R2_BUCKET) {
+    if (!process.env.ADMIN_PASSWORD || !process.env.R2_ACCESS_KEY_ID || !process.env.R2_SECRET_ACCESS_KEY || !process.env.R2_BUCKET || !process.env.R2_ACCOUNT_ID && !process.env.R2_ENDPOINT) {
       return send(res, 500, { error: 'Réglages manquants : variables d’environnement à ajouter dans Vercel.' });
     }
     const origin = req.headers.origin;
@@ -185,6 +185,8 @@ export default async function handler(req, res) {
     return send(res, 404, { error: 'introuvable' });
   } catch (e) {
     console.error(e);
-    return send(res, 500, { error: 'Une erreur est survenue.' });
+    // Code renvoyé par le stockage (aucun secret) pour savoir quoi corriger.
+    const detail = e.message.startsWith('Stockage') ? e.message : e.cause ? 'Stockage injoignable : vérifiez R2_ACCOUNT_ID.' : 'Une erreur est survenue.';
+    return send(res, 500, { error: detail });
   }
 }
