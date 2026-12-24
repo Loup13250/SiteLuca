@@ -36,7 +36,11 @@ textarea { resize: vertical; min-height: 70px; }
 .card strong { font-family: LFSerif, serif; font-weight: 500; font-size: 1.35rem; display: block; }
 .muted { color: var(--muted); font-size: .82rem; }
 .card .row { margin-top: 12px; }
-.preview { height: 260px; border-radius: 12px; background: var(--field); overflow: hidden; margin-bottom: 14px; }
+.covers { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 22px; align-items: start; }
+.preview { border-radius: 12px; background: var(--field); overflow: hidden; margin-top: 8px; }
+.preview.wide { aspect-ratio: 16 / 9; }
+.preview.tall { aspect-ratio: 9 / 16; max-width: 270px; margin-inline: auto; }
+@media (max-width: 760px) { .covers { grid-template-columns: minmax(0, 1fr); } .panel:has(.covers) { padding: 16px; } }
 .preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
 input[type=range] { width: 100%; accent-color: var(--gold); }
 .drop { border: 1.5px dashed rgba(255,255,255,.25); border-radius: 14px; padding: 26px; text-align: center; margin-bottom: 14px; }
@@ -47,7 +51,8 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
 .thumb div { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; gap: 5px; }
 .thumb button { flex: 1; min-height: 30px; padding: 0 6px; font-size: .68rem; background: rgba(10,10,12,.75); backdrop-filter: blur(8px); }
 .thumb.cover { outline: 2px solid var(--gold); outline-offset: -2px; }
-.thumb.cover button.pick { background: var(--gold); color: var(--ink); }
+.thumb button.on { background: var(--gold); color: var(--ink); }
+.thumb button.del { flex: 0 0 30px; }
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #fff; color: var(--ink); border-radius: 99px; padding: 11px 22px; font-weight: 600; font-size: .85rem; max-width: calc(100vw - 30px); text-align: center; z-index: 5; }
 </style>
 </head>
@@ -93,17 +98,32 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
   </div>
 
   <div class="panel">
-    <h2>Image de fond</h2>
-    <div class="preview"><img id="coverImg" alt="Aperçu de l'image de fond"></div>
-    <div class="two">
-      <div><label class="field" for="fx">Cadrage gauche ↔ droite</label><input type="range" id="fx" min="0" max="100"></div>
-      <div><label class="field" for="fy">Cadrage haut ↕ bas</label><input type="range" id="fy" min="0" max="100"></div>
+    <h2>Images de fond</h2>
+    <div class="covers">
+      <div>
+        <p><strong>Ordinateur</strong> <span class="muted">(photo paysage)</span></p>
+        <div class="preview wide"><img id="coverImg" alt="Aperçu du fond ordinateur"></div>
+        <label class="field" for="fx">Cadrage gauche ↔ droite</label><input type="range" id="fx" min="0" max="100" step="1">
+        <label class="field" for="fy">Cadrage haut ↕ bas</label><input type="range" id="fy" min="0" max="100" step="1">
+        <label class="field" for="fz">Zoom</label><input type="range" id="fz" min="1" max="2.5" step="0.05">
+        <div class="row" style="margin-top:12px">
+          <label class="file">Importer une image<input type="file" id="coverFile" accept="image/jpeg,image/png"></label>
+          <button type="button" id="autoCover">Image automatique</button>
+        </div>
+      </div>
+      <div>
+        <p><strong>Téléphone</strong> <span class="muted">(photo portrait)</span></p>
+        <div class="preview tall"><img id="coverImgP" alt="Aperçu du fond téléphone"></div>
+        <label class="field" for="fxP">Cadrage gauche ↔ droite</label><input type="range" id="fxP" min="0" max="100" step="1">
+        <label class="field" for="fyP">Cadrage haut ↕ bas</label><input type="range" id="fyP" min="0" max="100" step="1">
+        <label class="field" for="fzP">Zoom</label><input type="range" id="fzP" min="1" max="2.5" step="0.05">
+        <div class="row" style="margin-top:12px">
+          <label class="file">Importer une image<input type="file" id="coverFileP" accept="image/jpeg,image/png"></label>
+          <button type="button" id="autoCoverP">Image automatique</button>
+        </div>
+      </div>
     </div>
-    <div class="row" style="margin-top:14px">
-      <label class="file">Importer une autre image<input type="file" id="coverFile" accept="image/jpeg,image/png"></label>
-      <button id="autoCover">Image automatique</button>
-    </div>
-    <p class="muted" style="margin-top:10px">Ou choisissez « Fond » sur une photo ci-dessous.</p>
+    <p class="muted" style="margin-top:12px">Ou choisissez « Ordi » ou « Tél. » sur une photo ci-dessous.</p>
   </div>
 
   <form class="panel" id="settings">
@@ -215,23 +235,36 @@ function fillForm() {
   $('ePw').value = '';
   $('eDays').value = daysLeft(g);
   $('eMsg').value = g.message || '';
-  $('fx').value = g.focusX ?? 50;
-  $('fy').value = g.focusY ?? 50;
-  focusPreview();
+  for (const c of COVERS) {
+    $('fx' + c.s).value = g[c.x] ?? 50;
+    $('fy' + c.s).value = g[c.y] ?? 50;
+    $('fz' + c.s).value = g[c.zoom] ?? 1;
+    focusPreview(c);
+  }
 }
-const focusPreview = () => { $('coverImg').style.objectPosition = `${$('fx').value}% ${$('fy').value}%`; };
+// Les deux fonds : ordinateur (paysage) et téléphone (portrait).
+const COVERS = [
+  { s: '', key: 'cover', url: 'coverUrl', x: 'focusX', y: 'focusY', zoom: 'zoom' },
+  { s: 'P', key: 'coverPortrait', url: 'coverPortraitUrl', x: 'focusPX', y: 'focusPY', zoom: 'zoomP' },
+];
+function focusPreview({ s }) {
+  const at = `${$('fx' + s).value}% ${$('fy' + s).value}%`;
+  Object.assign($('coverImg' + s).style, { objectPosition: at, transformOrigin: at, scale: $('fz' + s).value });
+}
 
 function renderEdit() {
   const g = current();
   $('linkText').textContent = `${link(g)} · disponible jusqu'au ${fr(g.expires)}`;
-  g.coverUrl ? $('coverImg').src = g.coverUrl : $('coverImg').removeAttribute('src');
+  for (const c of COVERS) g[c.url] ? $('coverImg' + c.s).src = g[c.url] : $('coverImg' + c.s).removeAttribute('src');
   $('photosTitle').textContent = `Photos (${g.photos.length})`;
   $('thumbs').replaceChildren(...g.photos.map((p) => {
-    const box = el('div', { className: `thumb${g.cover === p.n ? ' cover' : ''}` });
+    const box = el('div', { className: `thumb${g.cover === p.n || g.coverPortrait === p.n ? ' cover' : ''}` });
+    const pick = (key, text, where) => el('button', { className: g[key] === p.n ? 'on' : '', type: 'button', textContent: text, title: `Fond ${where}`, onclick: async () => { await patch({ [key]: p.n }); await refresh(); toast(`Fond ${where} changé ✓`); } });
     const actions = el('div');
     actions.append(
-      el('button', { className: 'pick', type: 'button', textContent: 'Fond', onclick: async () => { await patch({ cover: p.n }); await refresh(); toast('Image de fond changée ✓'); } }),
-      el('button', { type: 'button', textContent: 'Retirer', onclick: async () => {
+      pick('cover', 'Ordi', 'ordinateur'),
+      pick('coverPortrait', 'Tél.', 'téléphone'),
+      el('button', { className: 'del', type: 'button', textContent: '✕', title: 'Retirer', ariaLabel: 'Retirer la photo', onclick: async () => {
         if (!confirm(`Retirer « ${p.name} » de la galerie ?`)) return;
         await call(api(g.id, `/photos/${p.n}`), { method: 'DELETE' });
         refresh();
@@ -308,22 +341,31 @@ $('copyMsg').onclick = () => {
   copy(`Bonjour, vos photos « ${g.name} » sont prêtes !\n${link(g)}\n${pw}\nDisponibles jusqu'au ${fr(g.expires)}.\nLuca Ferrigno`);
 };
 $('seeBtn').onclick = () => { location.href = `/g/${currentId}`; };
-$('fx').oninput = $('fy').oninput = focusPreview;
-$('fx').onchange = $('fy').onchange = async () => { await patch({ focusX: Number($('fx').value), focusY: Number($('fy').value) }); await refresh(); toast('Cadrage enregistré ✓'); };
-$('autoCover').onclick = async () => { await patch({ cover: '' }); await refresh(); toast('Image automatique ✓'); };
-$('coverFile').onchange = async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  try {
-    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
-    const { url } = await call(api(currentId, '/cover'), { method: 'POST' });
-    await put(url, await resize(bitmap, 2400, 0.85));
-    await patch({ cover: 'importee' });
-    await refresh();
-    toast('Image de fond changée ✓');
-  } catch (err) { toast(err.message); }
-  e.target.value = '';
-};
+for (const c of COVERS) {
+  const { s } = c;
+  for (const id of ['fx', 'fy', 'fz']) {
+    $(id + s).oninput = () => focusPreview(c);
+    $(id + s).onchange = async () => {
+      await patch({ [c.x]: Number($('fx' + s).value), [c.y]: Number($('fy' + s).value), [c.zoom]: Number($('fz' + s).value) });
+      await refresh();
+      toast('Cadrage enregistré ✓');
+    };
+  }
+  $('autoCover' + s).onclick = async () => { await patch({ [c.key]: '' }); await refresh(); toast('Image automatique ✓'); };
+  $('coverFile' + s).onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      const { url } = await call(api(currentId, '/cover'), { method: 'POST', body: JSON.stringify({ portrait: s === 'P' }) });
+      await put(url, await resize(bitmap, 2400, 0.85));
+      await patch({ [c.key]: 'importee' });
+      await refresh();
+      toast('Image de fond changée ✓');
+    } catch (err) { toast(err.message); }
+    e.target.value = '';
+  };
+}
 $('files').onchange = async (e) => { await upload(e.target.files); e.target.value = ''; };
 $('drop').ondragover = (e) => { e.preventDefault(); $('drop').classList.add('over'); };
 $('drop').ondragleave = () => $('drop').classList.remove('over');

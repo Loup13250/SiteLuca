@@ -59,11 +59,15 @@ const download = (key, name) => sign('GET', key, {
   expires: 6 * 3600,
   query: { 'response-content-disposition': `attachment; filename="${name.replace(/[^\x20-\x7e]|["\\]/g, '_')}"; filename*=UTF-8''${encodeURIComponent(name)}` },
 });
-function coverUrl(g) {
-  if (g.cover === 'importee') return view(file(g.id, 'couverture.jpg'));
-  const p = g.photos.find((x) => x.n === g.cover) || g.photos.find((x) => x.w > x.h) || g.photos[0];
+function coverUrl(g, portrait) {
+  // Sans choix pour le téléphone : le fond choisi pour l'ordinateur, sinon la première photo verticale.
+  if (portrait && !g.coverPortrait && g.cover) return coverUrl(g);
+  const chosen = portrait ? g.coverPortrait : g.cover;
+  if (chosen === 'importee') return view(file(g.id, portrait ? 'couverture-portrait.jpg' : 'couverture.jpg'));
+  const p = g.photos.find((x) => x.n === chosen) || g.photos.find((x) => (portrait ? x.h > x.w : x.w > x.h)) || g.photos[0];
   return p ? view(file(g.id, 'apercus', `${p.n}.jpg`)) : '';
 }
+const covers = (g) => ({ coverUrl: coverUrl(g), coverPortraitUrl: coverUrl(g, true) });
 const publicFields = ({ salt, hash, photos, ...g }) => g;
 const photoKeys = (id, p) => [file(id, 'originaux', p.n, p.name), file(id, 'vignettes', `${p.n}.jpg`), file(id, 'apercus', `${p.n}.jpg`)];
 const cleanName = (s) => String(s || '').split(/[\\/]/).pop().replace(/[<>:"|?*\x00-\x1f]/g, '_').slice(0, 150);
@@ -86,7 +90,7 @@ async function admin(req, res, parts) {
   const ok = () => send(res, 200, { ok: true });
 
   if (!id && req.method === 'GET') {
-    return send(res, 200, { galleries: (await all()).map((g) => ({ ...publicFields(g), count: g.photos.length, coverUrl: coverUrl(g) })) });
+    return send(res, 200, { galleries: (await all()).map((g) => ({ ...publicFields(g), count: g.photos.length, ...covers(g) })) });
   }
   if (!id && req.method === 'POST') {
     const b = await body(req);
@@ -102,7 +106,7 @@ async function admin(req, res, parts) {
   if (!g) return send(res, 404, { error: 'Galerie introuvable' });
 
   if (!part && req.method === 'GET') {
-    return send(res, 200, { ...publicFields(g), coverUrl: coverUrl(g), photos: g.photos.map((p) => ({ ...p, thumb: view(file(g.id, 'vignettes', `${p.n}.jpg`)) })) });
+    return send(res, 200, { ...publicFields(g), ...covers(g), photos: g.photos.map((p) => ({ ...p, thumb: view(file(g.id, 'vignettes', `${p.n}.jpg`)) })) });
   }
   if (!part && req.method === 'PATCH') {
     const b = await body(req);
@@ -113,9 +117,12 @@ async function admin(req, res, parts) {
       if (await byPassword(await all(), b.password, g.id)) return send(res, 400, { error: TAKEN });
       newPassword(g, b.password);
     }
-    if (b.cover === '') delete g.cover;
-    else if (b.cover === 'importee' || g.photos.some((x) => x.n === b.cover)) g.cover = b.cover;
-    for (const k of ['focusX', 'focusY']) if (Number.isFinite(b[k])) g[k] = Math.min(100, Math.max(0, b[k]));
+    for (const k of ['cover', 'coverPortrait']) {
+      if (b[k] === '') delete g[k];
+      else if (b[k] === 'importee' || g.photos.some((x) => x.n === b[k])) g[k] = b[k];
+    }
+    for (const k of ['focusX', 'focusY', 'focusPX', 'focusPY']) if (Number.isFinite(b[k])) g[k] = Math.min(100, Math.max(0, b[k]));
+    for (const k of ['zoom', 'zoomP']) if (Number.isFinite(b[k])) g[k] = Math.min(2.5, Math.max(1, b[k]));
     if (Number.isFinite(b.days)) g.expires = days(b.days);
     await save(g);
     return ok();
@@ -142,11 +149,15 @@ async function admin(req, res, parts) {
     if (!p) return send(res, 404, { error: 'Photo introuvable' });
     g.photos = g.photos.filter((x) => x !== p);
     if (g.cover === n) delete g.cover;
+    if (g.coverPortrait === n) delete g.coverPortrait;
     await save(g);
     await Promise.all(photoKeys(g.id, p).map(remove));
     return ok();
   }
-  if (part === 'cover' && req.method === 'POST') return send(res, 200, { url: sign('PUT', file(g.id, 'couverture.jpg')) });
+  if (part === 'cover' && req.method === 'POST') {
+    const name = (await body(req)).portrait ? 'couverture-portrait.jpg' : 'couverture.jpg';
+    return send(res, 200, { url: sign('PUT', file(g.id, name)) });
+  }
   return send(res, 404, { error: 'introuvable' });
 }
 
@@ -180,7 +191,7 @@ async function client(req, res, [id, action]) {
   if (!isClient(req, g) && !isAdmin(req)) return send(res, 401, { name: g.name });
   return send(res, 200, {
     ...publicFields(g),
-    coverUrl: coverUrl(g),
+    ...covers(g),
     photos: g.photos.map((p) => ({
       n: p.n, name: p.name, size: p.size, w: p.w, h: p.h,
       thumb: view(file(g.id, 'vignettes', `${p.n}.jpg`)),

@@ -225,9 +225,12 @@ async function load() {
   $('until').textContent = `Vos photos sont disponibles jusqu'au ${until}. Pour les gros téléchargements, préférez le wifi.`;
 
   // Couverture : une photo au format paysage sur grand écran, portrait sur téléphone.
-  const wide = innerWidth > innerHeight;
-  if (data.coverUrl) $('cover').src = data.coverUrl;
-  $('cover').style.objectPosition = `${data.focusX ?? 50}% ${data.focusY ?? 50}%`;
+  const tall = innerHeight > innerWidth;
+  const src = tall ? data.coverPortraitUrl : data.coverUrl;
+  if (src) $('cover').src = src;
+  const focus = tall ? `${data.focusPX ?? 50}% ${data.focusPY ?? 50}%` : `${data.focusX ?? 50}% ${data.focusY ?? 50}%`;
+  // « scale » et non « transform » : l'animation d'entrée utilise déjà transform.
+  Object.assign($('cover').style, { objectPosition: focus, transformOrigin: focus, scale: (tall ? data.zoomP : data.zoom) || 1 });
   $('message').textContent = data.message || '';
   $('message').hidden = !data.message;
 
