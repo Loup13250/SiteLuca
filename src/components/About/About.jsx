@@ -78,7 +78,7 @@ const About = () => {
                 <span className={styles.valueIcon} aria-hidden="true">✦</span>
                 <div className={styles.valueText}>
                   <span className={styles.valueTitle}>Retouche soignée</span>
-                  <p>Chaque photo est retouchée une par une, en haute définition et livrées dans une galerie privée en ligne.</p>
+                  <p>Chaque photo est retouchée une par une, en haute définition et livrée dans une galerie privée en ligne.</p>
                 </div>
               </div>
             </div>
