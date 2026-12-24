@@ -173,9 +173,10 @@ async function client(req, res, [id, action]) {
 
 export default async function handler(req, res) {
   try {
-    if (!process.env.ADMIN_PASSWORD || !process.env.R2_ACCESS_KEY_ID || !process.env.R2_SECRET_ACCESS_KEY || !process.env.R2_BUCKET || !process.env.R2_ACCOUNT_ID && !process.env.R2_ENDPOINT) {
-      return send(res, 500, { error: 'Réglages manquants : variables d’environnement à ajouter dans Vercel.' });
-    }
+    // Seuls les noms des variables absentes sont indiqués, jamais leurs valeurs.
+    const missing = ['ADMIN_PASSWORD', 'R2_ACCOUNT_ID', 'R2_BUCKET', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY']
+      .filter((name) => !process.env[name]?.trim() && !(name === 'R2_ACCOUNT_ID' && process.env.R2_ENDPOINT));
+    if (missing.length) return send(res, 500, { error: `Réglages manquants dans Vercel : ${missing.join(', ')}` });
     const origin = req.headers.origin;
     if (req.method !== 'GET' && origin && new URL(origin).host !== req.headers.host) return send(res, 403, { error: 'refusé' });
     const [area, ...parts] = (new URL(req.url, 'http://x').searchParams.get('path') || '').split('/');
