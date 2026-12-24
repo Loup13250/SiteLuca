@@ -104,6 +104,12 @@
     linear-gradient(to bottom, rgba(18, 19, 22, 0.4) 0%, rgba(18, 19, 22, 0.75) 100%);
   z-index: 3;
   pointer-events: none;
+
+  // Téléphone : voile un peu plus léger pour laisser voir la photo.
+  @media (max-width: 575px) {
+    background: radial-gradient(circle at center, rgba(18, 19, 22, 0.4) 0%, rgba(18, 19, 22, 0.68) 100%),
+      linear-gradient(to bottom, rgba(18, 19, 22, 0.3) 0%, rgba(18, 19, 22, 0.65) 100%);
+  }
 }
 
 .heroContent {
@@ -257,6 +263,21 @@
     background-color: rgba(255, 255, 255, 0.24);
     border-color: #ffffff;
     transform: translateY(-3px);
+  }
+}
+
+// Téléphone : boutons plus petits et un peu plus espacés.
+@media (max-width: 575px) {
+  .buttonGroup {
+    gap: 1.25rem;
+    max-width: 290px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    font-size: 0.72rem;
   }
 }
 
