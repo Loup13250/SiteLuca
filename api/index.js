@@ -90,7 +90,11 @@ async function admin(req, res, parts) {
   const ok = () => send(res, 200, { ok: true });
 
   if (!id && req.method === 'GET') {
-    return send(res, 200, { galleries: (await all()).map((g) => ({ ...publicFields(g), count: g.photos.length, ...covers(g) })) });
+    const galleries = await Promise.all((await all()).map(async (g) => {
+      const keys = await journalKeys(g.id);
+      return { ...publicFields(g), count: g.photos.length, ...covers(g), downloads: keys.length, lastDownload: Number(keys[0]?.split('/').pop().split('-')[0]) || 0 };
+    }));
+    return send(res, 200, { galleries });
   }
   if (!id && req.method === 'POST') {
     const b = await body(req);
@@ -105,6 +109,7 @@ async function admin(req, res, parts) {
   const g = await load(id || '');
   if (!g) return send(res, 404, { error: 'Galerie introuvable' });
 
+  if (part === 'journal' && req.method === 'GET') return send(res, 200, { events: await journal(g.id) });
   if (!part && req.method === 'GET') {
     return send(res, 200, { ...publicFields(g), ...covers(g), photos: g.photos.map((p) => ({ ...p, thumb: view(file(g.id, 'vignettes', `${p.n}.jpg`)) })) });
   }
@@ -161,6 +166,32 @@ async function admin(req, res, parts) {
   return send(res, 404, { error: 'introuvable' });
 }
 
+// Journal des téléchargements : un petit fichier par évènement, effacé avec la galerie.
+const journalKeys = async (id) => (await list(`galeries/${id}/journal/`)).sort().reverse();
+const journal = async (id) => (await Promise.all((await journalKeys(id)).slice(0, 200).map(getJson))).filter(Boolean);
+function visitor(req) {
+  const h = (name) => String(req.headers[name] || '');
+  const ua = h('user-agent');
+  const find = (pairs) => pairs.find(([re]) => re.test(ua))?.[1];
+  const system = find([[/iPhone/, 'iPhone'], [/iPad/, 'iPad'], [/Android/, 'Android'], [/Windows/, 'Ordinateur Windows'], [/Macintosh/, 'Mac'], [/Linux/, 'Ordinateur Linux']]) || 'Appareil inconnu';
+  const browser = find([[/Instagram/, 'Instagram'], [/FBAN|FBAV/, 'Facebook'], [/SamsungBrowser/, 'Samsung Internet'], [/Edg/, 'Edge'], [/OPR/, 'Opera'], [/Firefox|FxiOS/, 'Firefox'], [/Chrome|CriOS/, 'Chrome'], [/Safari/, 'Safari']]) || '';
+  let city = h('x-vercel-ip-city');
+  try { city = decodeURIComponent(city); } catch {}
+  return {
+    device: [system, browser].filter(Boolean).join(' · '),
+    place: [city, h('x-vercel-ip-country-region'), h('x-vercel-ip-country')].filter(Boolean).join(', '),
+    ip: h('x-forwarded-for').split(',')[0].trim().slice(0, 45),
+  };
+}
+async function record(req, g, wanted) {
+  const photos = g.photos.filter((p) => Array.isArray(wanted) && wanted.includes(p.n));
+  if (!photos.length) return;
+  const at = Date.now();
+  await putJson(file(g.id, 'journal', `${at}-${crypto.randomBytes(4).toString('hex')}.json`), {
+    at, total: g.photos.length, photos: photos.map((p) => ({ n: p.n, name: p.name })), ...visitor(req),
+  });
+}
+
 // Entrée depuis le bouton du site : le mot de passe désigne la galerie.
 async function byPassword(galleries, password, exceptId) {
   return galleries.find((g) => g.id !== exceptId && same(hashPw(password, g.salt), g.hash));
@@ -189,6 +220,11 @@ async function client(req, res, [id, action]) {
     return send(res, 200, { ok: true }, setCookie(req, `g_${g.id}`, token(`${g.id}|${g.hash}`)));
   }
   if (!isClient(req, g) && !isAdmin(req)) return send(res, 401, { name: g.name });
+  if (action === 'journal' && req.method === 'POST') {
+    // Vos propres essais (connecté au panneau) ne sont pas notés.
+    if (!isAdmin(req)) await record(req, g, (await body(req)).photos);
+    return send(res, 200, { ok: true });
+  }
   return send(res, 200, {
     ...publicFields(g),
     ...covers(g),
@@ -213,7 +249,12 @@ export default async function handler(req, res) {
     if (area === 'admin') return await admin(req, res, parts);
     if (area === 'g') return await client(req, res, parts);
     if (area === 'espace') return await espace(req, res);
-    if (area === 'menage') return send(res, 200, { galeries: (await all()).length }); // supprime les galeries expirées
+    if (area === 'menage') {
+      // Efface les compteurs d'essais périmés, puis les galeries expirées.
+      const tries = (await list('')).filter((k) => k.startsWith('essais/') || k.endsWith('/essais.json'));
+      await Promise.all(tries.map(async (k) => { if (Date.now() - ((await getJson(k))?.since || 0) >= 900_000) await remove(k); }));
+      return send(res, 200, { galeries: (await all()).length });
+    }
     return send(res, 404, { error: 'introuvable' });
   } catch (e) {
     console.error(e);

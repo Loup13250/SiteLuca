@@ -53,6 +53,9 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
 .thumb.cover { outline: 2px solid var(--gold); outline-offset: -2px; }
 .thumb button.on { background: var(--gold); color: var(--ink); }
 .thumb button.del { flex: 0 0 30px; }
+#log { list-style: none; max-height: 420px; overflow-y: auto; margin-top: 10px; }
+#log li { border-top: 1px solid var(--line); padding: 12px 0; overflow-wrap: anywhere; }
+#log details summary { cursor: pointer; color: var(--gold); font-size: .82rem; }
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #fff; color: var(--ink); border-radius: 99px; padding: 11px 22px; font-weight: 600; font-size: .85rem; max-width: calc(100vw - 30px); text-align: center; z-index: 5; }
 </style>
 </head>
@@ -139,6 +142,12 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
   </form>
 
   <div class="panel">
+    <div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0" id="logTitle">Téléchargements</h2><button type="button" id="logRefresh">Actualiser</button></div>
+    <p class="muted">Les vôtres ne sont pas notés tant que vous êtes connecté ici. La ville est approximative.</p>
+    <ul id="log"></ul>
+  </div>
+
+  <div class="panel">
     <h2 id="photosTitle">Photos</h2>
     <div class="drop" id="drop">
       <p style="margin-bottom:12px">Glissez vos photos ici (JPEG ou PNG, gardées sans modification)</p>
@@ -216,7 +225,8 @@ function renderList() {
     row.append(
       el('button', { className: 'main', textContent: 'Modifier', onclick: () => show(g.id) }),
       el('button', { textContent: 'Copier le lien', onclick: () => copy(link(g)) }));
-    body.append(el('strong', { textContent: g.name }), el('p', { className: 'muted', textContent: `${g.count} photos · jusqu'au ${fr(g.expires)}` }), row);
+    body.append(el('strong', { textContent: g.name }), el('p', { className: 'muted', textContent: `${g.count} photos · jusqu'au ${fr(g.expires)}` }),
+      el('p', { className: 'muted', textContent: g.downloads ? `${g.downloads} téléchargement(s) · dernier le ${when(g.lastDownload)}` : 'Pas encore de téléchargement' }), row);
     card.append(img, body);
     return card;
   }));
@@ -252,8 +262,31 @@ function focusPreview({ s }) {
   Object.assign($('coverImg' + s).style, { objectPosition: at, transformOrigin: at, scale: $('fz' + s).value });
 }
 
+const when = (t) => new Date(t).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+async function renderLog() {
+  const g = current();
+  const { events } = await call(api(g.id, '/journal'));
+  if (current()?.id !== g.id) return;
+  $('logTitle').textContent = `Téléchargements (${events.length})`;
+  $('log').replaceChildren(...events.map((e) => {
+    const item = el('li');
+    const names = e.photos.map((p) => p.name).join(', ');
+    const what = e.photos.length === 1 ? `1 photo : ${names}` : e.photos.length === e.total ? `Toutes les photos (${e.total})` : `${e.photos.length} photos sur ${e.total}`;
+    item.append(el('strong', { textContent: `${when(e.at)} — ${what}` }),
+      el('p', { className: 'muted', textContent: [e.device, e.place, e.ip && `IP ${e.ip}`].filter(Boolean).join(' · ') }));
+    if (e.photos.length > 1) {
+      const list = el('details');
+      list.append(el('summary', { textContent: 'Voir lesquelles' }), el('p', { className: 'muted', textContent: names }));
+      item.append(list);
+    }
+    return item;
+  }));
+  if (!events.length) $('log').replaceChildren(el('li', { className: 'muted', textContent: 'Aucun téléchargement pour le moment.' }));
+}
+
 function renderEdit() {
   const g = current();
+  renderLog().catch((err) => toast(err.message));
   $('linkText').textContent = `${link(g)} · disponible jusqu'au ${fr(g.expires)}`;
   for (const c of COVERS) g[c.url] ? $('coverImg' + c.s).src = g[c.url] : $('coverImg' + c.s).removeAttribute('src');
   $('photosTitle').textContent = `Photos (${g.photos.length})`;
@@ -307,6 +340,7 @@ async function upload(files) {
   refresh();
 }
 
+$('logRefresh').onclick = () => renderLog().then(() => toast('À jour ✓')).catch((err) => toast(err.message));
 $('newBtn').onclick = () => { $('createForm').hidden = false; $('cPw').value = newPassword(); $('cName').focus(); };
 $('cancelBtn').onclick = () => { $('createForm').hidden = true; };
 $('backBtn').onclick = () => { currentId = null; refresh(); };
