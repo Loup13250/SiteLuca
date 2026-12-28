@@ -312,7 +312,8 @@ async function fetchFiles(list) {
 }
 
 async function sharePackets(list, index = 0) {
-  const parts = packets(list, 20, 250e6);
+  // L'iPhone garde les photos en mémoire : on limite surtout le poids d'un envoi.
+  const parts = packets(list, 500, 300e6);
   const part = parts[index];
   const single = list.length === 1;
   const label = parts.length > 1 ? ` · paquet ${index + 1} sur ${parts.length}` : '';
@@ -385,7 +386,35 @@ async function zipPart(part, label) {
   }
 }
 
+// Android limite le partage à 10 fichiers et 50 Mo : pour tout prendre, on télécharge
+// les photos une à une (une seule en mémoire), sans rien demander au client entre deux.
+const isAndroid = /Android/i.test(navigator.userAgent);
+async function saveEach(list, start = 0) {
+  sheet('Préparation…', closeBtn());
+  const done = [];
+  for (let i = start; i < list.length; i++) {
+    $('sheetText').textContent = `Photo ${i + 1} sur ${list.length}… Si le téléphone le demande, appuyez sur « Autoriser ».`;
+    try {
+      const r = await fetch(list[i].file);
+      if (!r.ok) throw new Error();
+      const url = URL.createObjectURL(await r.blob());
+      if ($('sheet').hidden) { URL.revokeObjectURL(url); break; } // annulé par le client
+      const a = el('a', { href: url, download: list[i].name });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      done.push(list[i]);
+      await new Promise((ok) => setTimeout(ok, 400));
+    } catch {
+      if (done.length) markSaved(done);
+      return sheet('Le téléchargement s’est interrompu. Vérifiez votre connexion.', btn('Reprendre', () => saveEach(list, i)), closeBtn());
+    }
+  }
+  if (done.length) markSaved(done);
+  if (!$('sheet').hidden) sheet(`${done.length} photos envoyées dans « Téléchargements ». Elles apparaissent aussi dans votre galerie.`, closeBtn());
+}
+
 function save(list) {
+  if (isAndroid && list.length > 1) return saveEach(list);
   if (canShare) return sharePackets(list);
   if (list.length === 1) { download(list[0].file); return markSaved(list); }
   const parts = packets(list, 500, 700e6);
